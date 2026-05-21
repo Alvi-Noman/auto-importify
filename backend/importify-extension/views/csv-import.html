@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importify - CSV Product Import</title>
+    <link rel="icon" type="image/png" href="../icons/icon48.png">
+    <link rel="stylesheet" href="../libs/css/importify-csv-import.css">
+</head>
+<body>
+
+<div class="csv-page">
+    <!-- Header -->
+    <div class="csv-header">
+        <img class="csv-header-logo" src="../icons/imlogo.png" alt="Importify">
+        <span class="csv-header-text"><span class="logo-import">IMPORT</span><span class="logo-ify">IFY</span></span>
+        <div class="csv-header-tabs">
+            <button class="csv-header-tab active" data-tab="import">CSV Product Import</button>
+        </div>
+    </div>
+
+    <!-- Tab: CSV Import -->
+    <div class="csv-tab-panel active" id="csv-tab-import">
+
+    <!-- Step Indicator -->
+    <div class="csv-steps-indicator">
+        <div class="csv-step-item active" data-step="1">
+            <span class="csv-step-badge">1</span>
+            <span>Upload</span>
+        </div>
+        <div class="csv-step-connector"></div>
+        <div class="csv-step-item" data-step="2">
+            <span class="csv-step-badge">2</span>
+            <span>Map</span>
+        </div>
+        <div class="csv-step-connector"></div>
+        <div class="csv-step-item" data-step="3">
+            <span class="csv-step-badge">3</span>
+            <span>Preview</span>
+        </div>
+        <div class="csv-step-connector"></div>
+        <div class="csv-step-item" data-step="4">
+            <span class="csv-step-badge">4</span>
+            <span>Import</span>
+        </div>
+    </div>
+
+    <!-- Step 1: Upload -->
+    <div class="csv-section active" id="csv-step-1">
+        <h2 class="csv-section-title">Upload Your Product CSV</h2>
+        <p class="csv-section-subtitle">Drag and drop your CSV file here, or click to browse. We support exports from 10+ dropshipping apps.</p>
+
+        <div class="csv-upload-zone" id="csv-upload-zone">
+            <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+            </div>
+            <p class="upload-text">Drop your CSV file here</p>
+            <p class="upload-subtext">or <span class="upload-browse">browse files</span> &mdash; Max 50MB &mdash; .csv, .tsv, .txt</p>
+        </div>
+        <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" style="display:none;">
+
+        <div class="csv-supported-formats">
+            <p>Supported export formats:</p>
+            <div class="csv-format-tags">
+                <span class="csv-format-tag">Shopify</span>
+                <span class="csv-format-tag">Importify</span>
+                <span class="csv-format-tag">AutoDS</span>
+                <span class="csv-format-tag">DSers</span>
+                <span class="csv-format-tag">CJDropshipping</span>
+                <span class="csv-format-tag">Zendrop</span>
+                <span class="csv-format-tag">Syncee</span>
+                <span class="csv-format-tag">Oberlo</span>
+                <span class="csv-format-tag">WooCommerce</span>
+                <span class="csv-format-tag">+ Any CSV</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: Column Mapping -->
+    <div class="csv-section" id="csv-step-2">
+        <h2 class="csv-section-title">Map Your Columns</h2>
+        <p class="csv-section-subtitle">We found <b id="csv-row-count">0</b> rows. Tell us which columns contain your product data.</p>
+
+        <div id="csv-detected-badge-container"></div>
+        <div id="csv-preview-table-container"></div>
+
+        <!-- Product fields -->
+        <h3 style="font-size:14px;font-weight:600;color:var(--csv-text);margin-bottom:12px;">Product Fields</h3>
+        <div class="csv-mapping-grid" id="csv-mapping-grid"></div>
+
+        <!-- Variant fields (collapsible) -->
+        <div class="csv-variant-section">
+            <div class="csv-variant-toggle" id="csv-variant-toggle">
+                <span class="toggle-arrow">&#9654;</span>
+                <span>Variant Fields</span>
+            </div>
+            <div class="csv-variant-fields" id="csv-variant-fields"></div>
+        </div>
+
+        <p class="csv-mapping-note"><span class="required" style="color:var(--csv-error);">*</span> At least Product Title is required</p>
+
+        <div class="csv-action-bar">
+            <button class="csv-btn csv-btn-secondary" id="csv-back-to-upload">
+                &#8592; Back
+            </button>
+            <button class="csv-btn csv-btn-primary" id="csv-confirm-mapping">
+                Continue &#8594;
+            </button>
+        </div>
+    </div>
+
+    <!-- Step 3: Product Preview -->
+    <div class="csv-section" id="csv-step-3">
+        <div id="csv-detected-banner" style="display:none;"></div>
+
+        <!-- Phase 1: CSV Analysis Panel -->
+        <div id="csv-analysis-panel">
+            <h2 class="csv-section-title">We analyzed your CSV and found:</h2>
+            <div class="csv-analysis-card" id="csv-analysis-card">
+                <!-- Populated by csvAnalyzeProducts() -->
+            </div>
+
+            <!-- Contextual message + action buttons -->
+            <div id="csv-analysis-actions"></div>
+
+            <div class="csv-action-bar">
+                <button class="csv-btn csv-btn-secondary" id="csv-back-to-mapping">
+                    &#8592; Back
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Rules Panel (shown when user picks Fetch from URLs) -->
+        <div id="csv-pricing-panel" style="display:none;">
+            <h2 class="csv-section-title">Set Your Pricing Rules</h2>
+            <p class="csv-section-subtitle">These markup rules will apply to all fetched product prices.</p>
+
+            <div class="csv-pricing-card">
+                <!-- Store Price Markup -->
+                <div class="csv-pricing-rule-row">
+                    <div class="csv-pricing-rule-label">Store Price Markup</div>
+                    <div class="csv-pricing-rule-controls">
+                        <select id="csv-markupType-price" class="csv-pricing-rule-type">
+                            <option value="1">Multiplier</option>
+                            <option value="2">Fixed Percentage</option>
+                            <option value="3">Fixed Amount</option>
+                        </select>
+                        <div class="csv-pricing-rule-input-wrap">
+                            <input type="number" id="csv-markup-price-input" class="csv-pricing-rule-input" value="150" placeholder="150">
+                            <span class="csv-pricing-rule-suffix" id="csv-price-suffix">%</span>
+                        </div>
+                    </div>
+                    <div class="csv-pricing-rule-preview" id="csv-price-formula-preview"></div>
+                </div>
+
+                <div class="csv-pricing-rule-divider"></div>
+
+                <!-- Compare at Price -->
+                <div class="csv-pricing-rule-row">
+                    <div class="csv-pricing-rule-label">
+                        Compare at Price
+                        <label class="csv-pricing-rule-toggle">
+                            <input type="checkbox" id="csv-compare-price-enabled" checked>
+                            <span class="csv-pricing-rule-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="csv-pricing-rule-controls" id="csv-compare-price-controls">
+                        <select id="csv-markupType-cp" class="csv-pricing-rule-type">
+                            <option value="1">Multiplier</option>
+                            <option value="2">Fixed Percentage</option>
+                            <option value="3">Fixed Amount</option>
+                        </select>
+                        <div class="csv-pricing-rule-input-wrap">
+                            <input type="number" id="csv-markup-cp-input" class="csv-pricing-rule-input" value="200" placeholder="200">
+                            <span class="csv-pricing-rule-suffix" id="csv-cp-suffix">%</span>
+                        </div>
+                    </div>
+                    <div class="csv-pricing-rule-preview" id="csv-cp-formula-preview"></div>
+                </div>
+
+                <div class="csv-pricing-rule-divider"></div>
+
+                <!-- Cents Adjustment -->
+                <div class="csv-pricing-rule-row csv-pricing-rule-row-compact">
+                    <div class="csv-pricing-rule-label">Cents Adjustment</div>
+                    <div class="csv-pricing-rule-controls">
+                        <select id="csv-price-cent" class="csv-pricing-rule-type">
+                            <option value="off">Off</option>
+                            <option value="99">.99</option>
+                            <option value="97">.97</option>
+                            <option value="95">.95</option>
+                            <option value="90">.90</option>
+                            <option value="50">.50</option>
+                            <option value="0">.00</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Selection -->
+            <div class="csv-fetch-select">
+                <div class="csv-fetch-select-header">
+                    <span class="csv-fetch-select-title">Select Products to Fetch</span>
+                    <div class="csv-fetch-select-actions">
+                        <button class="csv-toolbar-btn" id="csv-fetch-select-all">Select All</button>
+                        <button class="csv-toolbar-btn" id="csv-fetch-deselect-all">Deselect All</button>
+                    </div>
+                    <span class="csv-fetch-select-count" id="csv-fetch-select-count">0 selected</span>
+                </div>
+                <div class="csv-fetch-select-list" id="csv-fetch-select-list"></div>
+            </div>
+
+            <div class="csv-action-bar">
+                <button class="csv-btn csv-btn-secondary" id="csv-pricing-back">
+                    &#8592; Back
+                </button>
+                <button class="csv-btn csv-btn-primary" id="csv-start-fetching">
+                    Start Fetching &#8594;
+                </button>
+            </div>
+        </div>
+
+        <!-- URL Mode progress overlay -->
+        <div id="csv-url-progress" style="display:none;">
+            <h2 class="csv-section-title">Fetching Product Data...</h2>
+            <p class="csv-section-subtitle" id="csv-url-progress-text">Opening product pages and scraping data...</p>
+            <div class="csv-import-progress visible" style="display:flex;margin-bottom:16px;">
+                <div class="csv-progress-bar-wrap">
+                    <div class="csv-progress-bar" id="csv-url-progress-bar"></div>
+                </div>
+                <span class="csv-progress-text" id="csv-url-progress-pct">0%</span>
+            </div>
+            <div id="csv-url-progress-log" style="max-height:300px;overflow-y:auto;"></div>
+            <div style="margin-top:16px;">
+                <button class="csv-btn csv-btn-secondary" id="csv-url-cancel" style="padding:8px 18px;font-size:13px;">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Product Preview (hidden until user makes a choice) -->
+        <div id="csv-preview-panel" style="display:none;">
+            <h2 class="csv-section-title">Preview Your Products</h2>
+            <p class="csv-section-subtitle">Review the products below. Click a product to expand details. Deselect any you don't want to import.</p>
+
+            <div class="csv-product-toolbar">
+                <button class="csv-toolbar-btn" id="csv-select-all">Select All</button>
+                <button class="csv-toolbar-btn" id="csv-deselect-all">Deselect All</button>
+                <div class="csv-toolbar-spacer"></div>
+                <input type="text" class="csv-product-search-inline" id="csv-product-search" placeholder="Search products...">
+                <span class="csv-product-count" id="csv-product-count">0 selected</span>
+            </div>
+
+            <div class="csv-products-container" id="csv-products-container"></div>
+
+            <div class="csv-pagination" id="csv-pagination"></div>
+
+            <div class="csv-action-bar">
+                <button class="csv-btn csv-btn-secondary" id="csv-back-to-analysis">
+                    &#8592; Back
+                </button>
+                <button class="csv-btn csv-btn-primary" id="csv-proceed-to-import">
+                    Import Selected &#8594;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: Import -->
+    <div class="csv-section" id="csv-step-4">
+        <h2 class="csv-section-title">Import to Store</h2>
+        <p class="csv-section-subtitle">Everything is set. Click the button below to import your products.</p>
+
+        <div class="csv-store-section">
+            <div id="csv-store-status" class="csv-store-status disconnected">
+                <span>Checking store connection...</span>
+            </div>
+
+            <div id="csv-import-summary" style="display:none;"></div>
+
+            <div class="csv-action-bar">
+                <button class="csv-btn csv-btn-secondary" id="csv-back-to-preview">
+                    &#8592; Back
+                </button>
+                <button class="csv-btn csv-btn-primary" id="csv-start-import" disabled>
+                    Import to Store
+                </button>
+            </div>
+
+            <div class="csv-import-progress" id="csv-import-progress">
+                <div class="csv-progress-bar-wrap">
+                    <div class="csv-progress-bar" id="csv-progress-bar"></div>
+                </div>
+                <span class="csv-progress-text" id="csv-progress-text">0%</span>
+            </div>
+
+            <div class="csv-import-results" id="csv-import-results" style="display:none;max-height:300px;overflow-y:auto;"></div>
+
+            <div id="csv-login-prompt" style="display:none;text-align:center;padding:18px 0;">
+                <p style="font-size:13px;color:var(--csv-text-secondary);margin-bottom:14px;">Please log in to your Importify account to continue.</p>
+                <button class="csv-btn csv-btn-primary" id="csv-login-btn">
+                    Log In to Importify
+                </button>
+            </div>
+        </div>
+    </div>
+
+    </div><!-- /csv-tab-import -->
+
+
+</div>
+
+<!-- Import Success Screen -->
+<div class="csv-section" id="csv-step-success" style="display:none;">
+    <div class="csv-success-screen">
+        <div class="csv-success-icon">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="url(#successGrad)" stroke-width="1.5">
+                <defs><linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#66BB6A"/></linearGradient></defs>
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="8 12 11 15 16 9"/>
+            </svg>
+        </div>
+        <h2 class="csv-success-title">Import Complete!</h2>
+        <p class="csv-success-subtitle" id="csv-success-subtitle"></p>
+        <div class="csv-success-details" id="csv-success-details"></div>
+        <div class="csv-success-actions">
+            <button class="csv-btn csv-btn-primary" id="csv-success-new-import">
+                New Import
+            </button>
+            <button class="csv-btn csv-btn-secondary" id="csv-success-close">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Gate (shown when not logged in) -->
+<div class="csv-gate" id="csv-auth-gate" style="display:none;">
+    <h2>Log in to Importify</h2>
+    <p>You need to be logged in to your Importify account to use CSV Product Import.</p>
+    <a href="https://app.importify.net/dashboard/login" target="_blank" class="csv-btn csv-btn-primary">Log In to Importify</a>
+</div>
+
+<!-- Toast -->
+<div class="csv-toast" id="csv-toast"></div>
+
+<script src="../libs/js/jquery.js"></script>
+<script src="../libs/js/papaparse.min.js"></script>
+<script src="../libs/js/importify-csv-profiles.js"></script>
+<script src="../libs/js/importify-csv-standalone.js"></script>
+
+</body>
+</html>

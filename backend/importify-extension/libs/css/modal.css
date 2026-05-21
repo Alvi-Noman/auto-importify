@@ -1,0 +1,158 @@
+#shadow {font-family: 'Inter', Arial, Helvetica, sans-serif;}
+
+/* The Modal (background) */
+#shadow .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    padding-top: 100px; /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0,0,0,0.6);
+}
+
+
+#shadow #select-img {
+    display: none;
+}
+
+#shadow #select-main-img {
+    display: none;
+}
+
+#shadow #price_not_parsed {
+    display: none;
+}
+
+/* Modal Content */
+#shadow .modal-content {
+    position: relative;
+    background-color: #1a1a2e;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #3a3a52;
+    width: 60%;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.3),0 6px 20px 0 rgba(0,0,0,0.3);
+    -webkit-animation-name: animatetop;
+    -webkit-animation-duration: 0.4s;
+    animation-name: animatetop;
+    animation-duration: 0.4s
+}
+
+/* Add Animation */
+#shadow @-webkit-keyframes animatetop {
+    from {top:-300px; opacity:0}
+    to {top:0; opacity:1}
+}
+
+#shadow @keyframes animatetop {
+    from {top:-300px; opacity:0}
+    to {top:0; opacity:1}
+}
+
+/* The Close Button */
+#shadow .close {
+    color: #9ca3af;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#shadow .close:hover,
+#shadow .close:focus {
+    color: #F44336;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#shadow .modal-header {
+    height: 30px;
+    padding: 2px 16px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+
+#shadow .modal-body {padding: 2px 16px;}
+
+#shadow .modal-footer {
+    padding: 2px 16px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+
+#shadow .modal-images-importify {
+    float:left;
+    padding: 10px;
+    width: 100px;
+    cursor: pointer;
+}
+#shadow .select-img {
+    cursor: pointer;
+}
+
+#shadow .select-img {
+    cursor: pointer;
+}
+
+#shadow #select-main-img .modal-header .select-main-img-close {
+    color: white;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: -7px;
+    cursor: pointer;
+}
+
+#shadow #select-main-img .modal-header .select-main-img-close:hover,
+#shadow #select-main-img .modal-header .select-main-img-close:focus {
+    color: #F44336;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#shadow #select-img .modal-header .close {
+    margin-top: -7px;
+}
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+
+/* --- Modal content background & border --- */
+[data-importify-theme="light"] #shadow .modal-content {
+    background-color: #ffffff;
+    border-color: #d1d5db;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.1), 0 6px 20px 0 rgba(0,0,0,0.1);
+}
+
+/* --- Modal overlay (slightly lighter backdrop) --- */
+[data-importify-theme="light"] #shadow .modal {
+    background-color: rgba(0,0,0,0.35);
+}
+
+/* --- Close button --- */
+[data-importify-theme="light"] #shadow .close {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] #shadow .close:hover,
+[data-importify-theme="light"] #shadow .close:focus {
+    color: #F44336;
+}
+
+/* --- Modal body text (inherited) --- */
+[data-importify-theme="light"] #shadow .modal-body {
+    color: #1f2937;
+}
+
+/* --- Select main img close --- */
+[data-importify-theme="light"] #shadow #select-main-img .modal-header .select-main-img-close {
+    color: white;
+}
+
+[data-importify-theme="light"] #shadow #select-main-img .modal-header .select-main-img-close:hover,
+[data-importify-theme="light"] #shadow #select-main-img .modal-header .select-main-img-close:focus {
+    color: #F44336;
+}

@@ -1,0 +1,123 @@
+.expressfy-epacket{
+    top: 8px;
+    left: 15px;
+    position: absolute;
+    border-radius: 4px 4px 0px 0px;
+    background-color: rgba(17, 188, 87, 0.9);;
+    border: 1px solid #64d452;
+    font-size: 11px;
+    margin-left:15px;
+}
+.expressfy-epacket span:first-child {
+    width: 107px;
+    border-top-left-radius: 4px;
+    background-repeat: no-repeat;
+    background-position: 5px center;
+
+}
+.expressfy-epacket span {
+    font-size: 11px !important;
+    display: block;
+    float: left;
+    padding: 3px 0px;
+    text-align: center;
+    font-family: Arial;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+.expressfy-epacket >span:nth-child(2) {
+    min-width: 107px;
+    margin-right: 4px;
+    border-left:1px solid #64d452;
+    height: 20px;
+}
+.expressfy-dil{
+    position: absolute;
+    bottom: 0;
+    background-color: rgba(17, 188, 87, 0.9);;
+    left: 0px;
+    border-radius: 0px;
+    padding: 3px;
+    color: white;
+    z-index: 1000000000;
+}
+.expressfy-noepacket span {
+    position: absolute;
+    top: 8px;
+    background-color: #ff5400;
+    left: 15px;
+    border-radius: 5px 5px 0px 0px;
+    padding: 3px;
+    color: white;
+    /*z-index: 1000000000;*/
+}
+.list-item:hover .expressfy-noepacket span{
+    z-index: 1000000000;
+}
+.expressfy-noepacket >span:nth-child(2) {
+    margin-right: 4px;
+    background-color: #ff5400;
+    top: 10px;
+    height: 23px;
+    border-radius: 0 5px 0 0;
+    left: 125px;
+    min-width: 125px;
+    border: 1px solid #e62e04;
+}
+.lot{
+    top: 10px !important;
+    left: 30px !important;
+}
+.scoreIcon{
+    position: static;
+    z-index: 1000000000;
+    top: 2px;
+    left: 122px;
+}
+.scoreIconN{
+    position: static;
+    z-index: 1000000000;
+    top: 2px;
+    left: 18px;
+}
+#lot2{
+    border-radius: 5px 0 0 0;
+    padding: 3px 16px;
+    border: 1px solid #e62e04;
+}
+
+.img-border:hover{
+    background-color: white ;
+    -webkit-box-shadow: -5px 6px 57px -1px rgba(120,193,140,0.66);
+    -moz-box-shadow: -5px 6px 57px -1px rgba(120,193,140,0.66);
+    box-shadow: -5px 6px 57px -1px rgba(120,193,140,0.66);
+}
+.img-span{
+    display: block;
+    min-width: 0px !important;
+    overflow: hidden;
+    padding: 0 !important;
+}
+.img-span-par{
+    padding: 3px 13px !important;
+    background:rgba(17, 188, 87, 0.901961);
+}
+.no-pc-sp{
+    top: 4px !important;
+}
+.list-item:hover .expressfy-epacket{
+    z-index: 999999999999999999999999;
+}
+.width{
+    width: 86px !important;
+    background:rgba(17, 188, 87, 0.901961);
+}
+.width-min{
+    min-width: 88px !important;
+    background:rgba(17, 188, 87, 0.901961);
+}
+
+
+
+
+

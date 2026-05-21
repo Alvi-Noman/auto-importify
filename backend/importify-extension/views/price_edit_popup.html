@@ -1,0 +1,174 @@
+<style type="text/css">
+        .importify-modal {
+            border-radius: 12px;
+            width: 340px;
+            overflow: hidden;
+            animation: importifyModalFadeIn 0.3s ease-out;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: fixed;
+            top: 20px;
+            right: 100px;
+            z-index: 2147483646;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes importifyModalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .importify-modal-header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px 12px 0;
+        }
+
+        .importify-modal-header .close-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #777;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .importify-modal-header .close-button:hover {
+            color: #333;
+        }
+
+        .importify-modal-body {
+            padding: 4px 24px 24px;
+            text-align: center;
+        }
+
+        .importify-modal-title {
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .importify-modal-message {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .importify-modal-note {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 14px;
+        }
+
+        .importify-modal-remind {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 16px;
+        }
+
+        .importify-modal-remind input {
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .importify-button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .importify-button {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .importify-button-primary {
+            background-color: #ff6b6b;
+            color: white!important;
+            border: none;
+        }
+
+        .importify-button-primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(255, 107, 107, 0.2);
+        }
+
+        .importify-button-secondary {
+            background-color: white;
+            color: #666!important;
+            border: 1px solid #ddd;
+        }
+
+        .importify-button-secondary:hover {
+            background-color: #f9f9f9;
+            color: #555;
+            border-color: #ccc!important;
+        }
+
+        /* Dark mode */
+        [data-importify-theme="dark"] .importify-modal {
+            background-color: #1e2028;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        [data-importify-theme="dark"] .importify-modal-header .close-button {
+            color: #aaa;
+        }
+        [data-importify-theme="dark"] .importify-modal-header .close-button:hover {
+            color: #e0e0e0;
+        }
+        [data-importify-theme="dark"] .importify-modal-title {
+            color: #e0e0e0;
+        }
+        [data-importify-theme="dark"] .importify-modal-message {
+            color: #b0b0b0;
+        }
+        [data-importify-theme="dark"] .importify-modal-note {
+            color: #999;
+        }
+        [data-importify-theme="dark"] .importify-modal-remind {
+            color: #999;
+        }
+        [data-importify-theme="dark"] .importify-button-secondary {
+            background-color: #2d2f3a;
+            color: #ccc!important;
+            border-color: #3d3f4a;
+        }
+        [data-importify-theme="dark"] .importify-button-secondary:hover {
+            background-color: #3d3f4a;
+            color: #e0e0e0;
+            border-color: #4d4f5a!important;
+        }
+</style>
+<div class="importify-modal">
+    <div class="importify-modal-header">
+        <button class="close-button close_importify_popup">&times;</button>
+    </div>
+    <div class="importify-modal-body">
+        <h2 class="importify-modal-title">Price Edit</h2>
+        <p class="importify-modal-message">You are about to edit the cost price. Use this option only when the price is incorrect.</p>
+        <p class="importify-modal-note">This will affect variant prices accordingly.</p>
+        <p class="importify-modal-remind"><input type="checkbox" checked id="remind_cost_checkbox">Remind me again</p>
+
+        <div class="importify-button-container">
+            <button class="importify-button importify-button-secondary close_importify_popup">Close</button>
+            <button class="importify-button importify-button-primary price_edit_ok_button">Edit</button>
+        </div>
+    </div>
+</div>

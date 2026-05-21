@@ -1,0 +1,648 @@
+#templates-modal {
+    display: none;
+    position: fixed;
+    z-index: 2147483647;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    overflow: auto;
+  }
+
+  #templates-modal .modal-content {
+    background-color: #1a1a2e;
+    margin: 10% auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    overflow: hidden;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #templates-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background-color: #242442;
+    border-bottom: 1px solid #3a3a52;
+  }
+
+  #templates-modal .modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  #templates-modal .modal-header .close {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #9ca3af;
+  }
+
+  #templates-modal .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+  }
+
+  #templates-modal .templates-tabs {
+    display: flex;
+    border-bottom: 1px solid #3a3a52;
+    margin-bottom: 20px;
+  }
+
+  #templates-modal .templates-tab {
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #9ca3af;
+  }
+
+  #templates-modal .templates-tab.active {
+    border-bottom: 2px solid #FF6B35;
+    color: #FF6B35;
+  }
+
+  #templates-modal .templates-tab-content {
+    display: none;
+  }
+
+  #templates-modal .templates-tab-content.active {
+    display: block;
+  }
+
+  #templates-modal .templates-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  #templates-modal .templates-list {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  #templates-modal .templates-search-wrapper {
+    padding: 0 0 10px 0;
+  }
+
+  #templates-modal #templates-search {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    background-color: #242442;
+    color: #e0e0e0;
+    font-size: 13px;
+    outline: none;
+  }
+
+  #templates-modal #templates-search::placeholder {
+    color: #6b7280;
+  }
+
+  #templates-modal #templates-search:focus {
+    border-color: #FF8C42;
+  }
+
+  #templates-modal .template-item {
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #242442;
+  }
+
+  #templates-modal .template-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  #templates-modal .template-item-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .template-item-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  #templates-modal .template-item-content {
+    color: #9ca3af;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 40px;
+  }
+
+  #templates-modal .token-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #242442;
+    border-radius: 6px;
+    border: 1px solid #3a3a52;
+  }
+
+  #templates-modal .token-button {
+    background-color: #2a2a3e;
+    border: 1px solid #3a3a52;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .token-button:hover {
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+    border-color: transparent;
+  }
+
+  #templates-modal .form-group {
+    margin-bottom: 20px;
+  }
+
+  #templates-modal .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #3a3a52;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #242442;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .template-editor {
+    min-height: 200px;
+    font-family: monospace;
+  }
+
+  #templates-modal .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  #templates-modal .btn {
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+  }
+
+  #templates-modal .btn-primary {
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+  }
+
+  #templates-modal .btn-secondary {
+    background-color: #2a2a3e;
+    color: #e0e0e0;
+    border: 1px solid #3a3a52;
+  }
+
+  #templates-modal .btn-edit {
+    color: #FF8C42;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  #templates-modal .btn-delete {
+    color: #F44336;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  #templates-modal .btn-icon {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* AI Assistance section styles */
+  #templates-modal .collapsible-section {
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  #templates-modal .collapsible-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #242442;
+    cursor: pointer;
+    user-select: none;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .collapsible-header h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .collapsible-header .toggle-icon {
+    font-size: 12px;
+    transition: transform 0.2s;
+    color: #9ca3af;
+  }
+
+  #templates-modal .collapsible-content {
+    padding: 15px;
+    background-color: #1a1a2e;
+    border-top: 1px solid #3a3a52;
+  }
+
+  #templates-modal #suggest-with-ai {
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  #templates-modal #suggest-with-ai:hover {
+    background: linear-gradient(135deg, #F44336, #FF8C42);
+  }
+
+  /* ===== Trumbowyg Dark Mode for Template Modal ===== */
+  #templates-modal .trumbowyg-box,
+  #templates-modal .trumbowyg-editor {
+    border-color: #3a3a52;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+  }
+
+  #templates-modal .trumbowyg-box {
+    width: 100%;
+    margin: 0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  #templates-modal .trumbowyg-button-pane {
+    background-color: #242442;
+    border-bottom-color: #3a3a52;
+  }
+
+  #templates-modal .trumbowyg-button-pane::after {
+    background: #3a3a52;
+  }
+
+  #templates-modal .trumbowyg-button-pane svg {
+    fill: #9ca3af;
+    color: #9ca3af;
+  }
+
+  #templates-modal .trumbowyg-button-pane .trumbowyg-button-group::after {
+    background-color: #3a3a52;
+  }
+
+  #templates-modal .trumbowyg-button-pane button.trumbowyg-active,
+  #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):hover,
+  #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):focus {
+    background-color: #2a2a3e;
+  }
+
+  #templates-modal .trumbowyg-button-pane button.trumbowyg-active svg,
+  #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):hover svg,
+  #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):focus svg {
+    fill: #FF8C42;
+    color: #FF8C42;
+  }
+
+  #templates-modal .trumbowyg-dropdown {
+    border-color: #3a3a52;
+    background: #242442;
+    box-shadow: rgba(0, 0, 0, 0.4) 0 2px 6px;
+  }
+
+  #templates-modal .trumbowyg-dropdown button {
+    background: #242442;
+    color: #e0e0e0 !important;
+  }
+
+  #templates-modal .trumbowyg-dropdown button:hover,
+  #templates-modal .trumbowyg-dropdown button:focus {
+    background: #2a2a3e;
+  }
+
+  #templates-modal .trumbowyg-modal-box {
+    background-color: #1a1a2e;
+    box-shadow: rgba(0, 0, 0, 0.5) 0 2px 8px;
+  }
+
+  #templates-modal .trumbowyg-modal-box .trumbowyg-modal-title {
+    color: #ffffff;
+    background: #242442;
+    border-bottom-color: #3a3a52;
+  }
+
+  #templates-modal .trumbowyg-modal-box label .trumbowyg-input-infos span {
+    color: #9ca3af;
+    background-color: #242442;
+    border-color: #3a3a52;
+  }
+
+  #templates-modal .trumbowyg-modal-box label input {
+    border-color: #3a3a52;
+    color: #e0e0e0;
+    background: #242442;
+  }
+
+  #templates-modal .trumbowyg-modal-box label input:hover,
+  #templates-modal .trumbowyg-modal-box label input:focus {
+    border-color: #FF8C42;
+    background: #2a2a3e;
+  }
+
+  #templates-modal .trumbowyg-modal-box .trumbowyg-modal-button.trumbowyg-modal-submit {
+    background: #FF8C42;
+  }
+
+  #templates-modal .trumbowyg-modal-box .trumbowyg-modal-button.trumbowyg-modal-submit:hover {
+    background: #FFa05c;
+  }
+
+  #templates-modal .trumbowyg-modal-box .trumbowyg-modal-button.trumbowyg-modal-reset {
+    background: #2a2a3e;
+    color: #9ca3af;
+  }
+
+  #templates-modal .trumbowyg-overlay {
+    background-color: rgba(10, 10, 20, 0.5);
+  }
+
+  #templates-modal .trumbowyg-editor[contenteditable=true]:empty:not(:focus)::before {
+    color: #6b7280;
+  }
+
+  #templates-modal .trumbowyg-fullscreen {
+    background: #1a1a2e;
+  }
+
+  #templates-modal .trumbowyg-button-pane .trumbowyg-open-dropdown::after {
+    border-top-color: #9ca3af;
+  }
+
+  #templates-modal .trumbowyg-editor {
+    min-height: 250px;
+  }
+
+  /* ===== LIGHT THEME OVERRIDES ===== */
+
+  /* --- Modal content --- */
+  [data-importify-theme="light"] #templates-modal .modal-content {
+      background-color: #ffffff;
+  }
+
+  /* --- Modal header --- */
+  [data-importify-theme="light"] #templates-modal .modal-header {
+      background-color: #f5f5f7;
+      border-bottom-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .modal-header h3 {
+      color: #111827;
+  }
+
+  [data-importify-theme="light"] #templates-modal .modal-header .close {
+      color: #6b7280;
+  }
+
+  /* --- Tabs --- */
+  [data-importify-theme="light"] #templates-modal .templates-tabs {
+      border-bottom-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .templates-tab {
+      color: #6b7280;
+  }
+
+  /* --- Search input --- */
+  [data-importify-theme="light"] #templates-modal #templates-search {
+      border-color: #d1d5db;
+      background-color: #f5f5f7;
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal #templates-search::placeholder {
+      color: #9ca3af;
+  }
+
+  /* --- Template items --- */
+  [data-importify-theme="light"] #templates-modal .template-item {
+      border-color: #d1d5db;
+      background-color: #f5f5f7;
+  }
+
+  [data-importify-theme="light"] #templates-modal .template-item-title {
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal .template-item-content {
+      color: #6b7280;
+  }
+
+  /* --- Token selector --- */
+  [data-importify-theme="light"] #templates-modal .token-selector {
+      background-color: #f5f5f7;
+      border-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .token-button {
+      background-color: #ebebef;
+      border-color: #d1d5db;
+      color: #1f2937;
+  }
+
+  /* --- Form controls --- */
+  [data-importify-theme="light"] #templates-modal .form-group label {
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal .form-control {
+      border-color: #d1d5db;
+      background-color: #f5f5f7;
+      color: #1f2937;
+  }
+
+  /* --- Buttons --- */
+  [data-importify-theme="light"] #templates-modal .btn-secondary {
+      background-color: #ebebef;
+      color: #1f2937;
+      border-color: #d1d5db;
+  }
+
+  /* --- Collapsible / AI section --- */
+  [data-importify-theme="light"] #templates-modal .collapsible-section {
+      border-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .collapsible-header {
+      background-color: #f5f5f7;
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal .collapsible-header h4 {
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal .collapsible-header .toggle-icon {
+      color: #6b7280;
+  }
+
+  [data-importify-theme="light"] #templates-modal .collapsible-content {
+      background-color: #ffffff;
+      border-top-color: #d1d5db;
+  }
+
+  /* --- Trumbowyg Light Overrides --- */
+  [data-importify-theme="light"] #templates-modal .trumbowyg-box,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-editor {
+      border-color: #d1d5db;
+      background-color: #ffffff;
+      color: #1f2937;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane {
+      background-color: #f5f5f7;
+      border-bottom-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane::after {
+      background: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane svg {
+      fill: #6b7280;
+      color: #6b7280;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane .trumbowyg-button-group::after {
+      background-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button.trumbowyg-active,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):hover,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):focus {
+      background-color: #ebebef;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button.trumbowyg-active svg,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):hover svg,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane button:not(.trumbowyg-disable):focus svg {
+      fill: #FF8C42;
+      color: #FF8C42;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-dropdown {
+      border-color: #d1d5db;
+      background: #f5f5f7;
+      box-shadow: rgba(0, 0, 0, 0.12) 0 2px 6px;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-dropdown button {
+      background: #f5f5f7;
+      color: #1f2937 !important;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-dropdown button:hover,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-dropdown button:focus {
+      background: #ebebef;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box {
+      background-color: #ffffff;
+      box-shadow: rgba(0, 0, 0, 0.15) 0 2px 8px;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box .trumbowyg-modal-title {
+      color: #111827;
+      background: #f5f5f7;
+      border-bottom-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box label .trumbowyg-input-infos span {
+      color: #6b7280;
+      background-color: #f5f5f7;
+      border-color: #d1d5db;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box label input {
+      border-color: #d1d5db;
+      color: #1f2937;
+      background: #f5f5f7;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box label input:hover,
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box label input:focus {
+      border-color: #FF8C42;
+      background: #ebebef;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-modal-box .trumbowyg-modal-button.trumbowyg-modal-reset {
+      background: #ebebef;
+      color: #6b7280;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-overlay {
+      background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-editor[contenteditable=true]:empty:not(:focus)::before {
+      color: #9ca3af;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-fullscreen {
+      background: #ffffff;
+  }
+
+  [data-importify-theme="light"] #templates-modal .trumbowyg-button-pane .trumbowyg-open-dropdown::after {
+      border-top-color: #6b7280;
+  }

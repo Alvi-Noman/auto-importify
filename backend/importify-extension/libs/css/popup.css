@@ -1,0 +1,876 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/Inter.woff2') format('woff2');
+}
+
+html, body {
+    background-color: #1a1a2e !important;
+    margin: 0;
+    padding: 0;
+}
+
+#importify-container {
+    background-color: #1a1a2e;
+    overflow: hidden;
+    padding: 0px 30px;
+    border-radius: 12px;
+    border: 0px;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    color: #e0e0e0;
+}
+
+.importify-menu-wrapper {
+    min-width: 456px;
+    width: 456px;
+}
+
+#importify-header {
+    padding-top: 25px;
+    padding-right: 16px;
+    padding-left: 16px;
+}
+
+/* Logo wrapper - icon + text side by side */
+.importify-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    float: left;
+}
+
+.importify-logo-wrapper .importify-logo-icon {
+    width: 32px !important;
+    height: 32px !important;
+    margin-bottom: 0 !important;
+    max-width: 32px !important;
+}
+
+.importify-logo-wrapper .importify-logo-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+#importify-container img {
+    margin-bottom: 24px;
+}
+#importify-container .clearboth {
+    clear: both;
+}
+#importify-container .importify-main {
+    text-align: left;
+    padding-bottom: 24px;
+    padding-right: 16px;
+    padding-left: 16px;
+}
+#importify-container #importify-tabmenu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    margin-top: 12px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid #3a3a52;
+    position: relative;
+    width: 100%;
+}
+#importify-tabmenu div{
+    text-decoration: none;
+    color: #9ca3af;
+    padding: 12px 0 8px 0;
+    display: block;
+    position: relative;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    flex: none;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+#importify-tabmenu div:hover {
+    color: #e0e0e0;
+}
+#importify-tabmenu div.active {
+    color: #FF8C42;
+    font-weight: 600;
+}
+#importify-tabmenu div.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    border-radius: 2px 2px 0 0;
+}
+#importify-container #close-menu {
+    float: right;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+}
+#importify-container .centeralign {
+    text-align: center !important;
+}
+#importify-container .textcontainer {
+    padding-top: 34px;
+}
+
+#importify-container.greenButton.import {
+    padding: 13px 50px;
+    margin-top: 7px;
+    height: auto;
+}
+
+#importify-container .textcontainer .title.aboutus {
+    padding-top: 0px;
+    margin-top: 0px;
+}
+
+#importify-container .textcontainer p.title {
+    font-size: 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 28px;
+    letter-spacing: 0.0015em;
+    color: #ffffff;
+    margin-top: 20px;
+}
+#importify-container .textcontainer p {
+    font-size: 14px;
+    color: #9ca3af;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.0025em;
+    text-align: left;
+    margin-top: 12px;
+    font-family: 'Inter', sans-serif;
+}
+#importify-container p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: center;
+    color: #9ca3af;
+    margin-bottom: 0px;
+}
+#importify-container p {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+}
+
+#importify-container .textcontainer ul.aboutus {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.0025em;
+    text-align: left;
+    padding-left: 22px;
+    padding-top: 10px;
+}
+#importify-container ul {
+    display: block;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    padding-inline-start: 40px;
+    list-style-type: disc;
+}
+#importify-container .textcontainer ul li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    line-height: 20px;
+    letter-spacing: 0.0025em;
+    font-weight: 400;
+    padding-top: 4px;
+    color: #9ca3af;
+}
+#importify-container .textcontainer ul li span {
+    font-weight: 700;
+    color: #ffffff;
+}
+#importify-container .textcontainer p.supportText {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.0025em;
+    text-align: center;
+    color: #9ca3af;
+}
+#importify-container img{
+    max-width: 300px;
+}
+#importify-container .textcontainer ul.instructions {
+    text-align: left;
+    font-size: 13px;
+    list-style-type: none;
+    padding-left: 0px;
+}
+
+.instructions a{
+    color: #FF8C42 !important;
+}
+
+#importify-tabmenu .selector{
+    display: none !important;
+}
+
+#importify-container button:not(.importify-add-button, .importify-reset-btn, .greenButton) {
+    font-family: 'Inter', sans-serif;
+    appearance: auto;
+    writing-mode: horizontal-tb !important;
+    display: inline-block;
+    vertical-align: middle;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -moz-osx-font-smoothing: grayscale;
+    background: transparent;
+    -webkit-transition-property: color;
+    transition-property: color;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    border: 1px solid #FF6B35;
+    color: #FF6B35;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 15px 5px 15px;
+    z-index: 0;
+    border-radius: 6px;
+    margin-left: 8px;
+    position: relative;
+    top: -5px;
+}
+
+#importify-container button:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+    -webkit-transform: scale(0);
+    transform: scale(0);
+    -webkit-transition-property: transform;
+    transition-property: transform;
+    -webkit-transition-duration: 0.3s;
+    transition-duration: 0.3s;
+    -webkit-transition-timing-function: ease-out;
+    transition-timing-function: ease-out;
+    border-radius: 6px;
+}
+
+#importify-container button:hover, #importify-container button:focus, #importify-container button:active {
+    color: white;
+}
+
+#importify-container button:hover:before, #importify-container button:focus:before, #importify-container button:active:before {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+}
+
+#importify-container button.greenButton {
+    padding: 8px 20px;
+    width: 100%;
+    margin-top: 20px;
+    margin-left: 0;
+    top: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: #ffffff;
+    border: none;
+}
+
+/* greenButton is already filled — hide the :before hover overlay */
+#importify-container button.greenButton:before {
+    display: none !important;
+}
+#importify-container button.greenButton:hover {
+    opacity: 0.9;
+    color: #ffffff;
+}
+
+
+/* --- Info icon centering --- */
+#importify-container .importify-info-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+/* --- Subtitle text --- */
+#importify-container .subtitle {
+    color: #9ca3af;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* --- Session Active button group (side-by-side) --- */
+.importify-session-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+.importify-session-buttons .greenButton {
+    flex: 1;
+    width: auto !important;
+    margin-top: 0 !important;
+    padding: 10px 16px !important;
+    white-space: nowrap;
+}
+
+/* FAQ Section Styles */
+.faq-section {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.faq-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
+}
+
+.faq-item {
+    margin-bottom: 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #3a3a52;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #242442;
+    cursor: pointer;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.faq-toggle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #FF6B35;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 12px;
+    background-color: #1e1e36;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 12px;
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-steps {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.faq-steps li {
+    margin-bottom: 8px;
+    color: #9ca3af;
+}
+
+.faq-steps.no-numbers {
+    list-style-type: disc;
+}
+
+.faq-steps ul {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding-left: 20px;
+}
+
+.faq-steps strong {
+    color: #ffffff;
+}
+
+/* Settings Tabs Design */
+#importify-container .importify-settings-tabs {
+    margin: 0px;
+    padding: 3px;
+    width: auto;
+    display: inline-flex;
+    gap: 2px;
+    background: #242442;
+    border-radius: 8px;
+}
+
+#importify-container .importify-settings-tabs li {
+    display: inline-block;
+    list-style-type: none;
+    margin: 0px;
+    text-align: center;
+    padding: 5px 14px;
+    cursor: pointer;
+    color: #9ca3af;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#importify-container .importify-settings-tabs li.active {
+    border-radius: 6px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content {
+    display: none;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content.importify-settings-tab-content-active {
+    display: block;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area {
+    background-color: #242442;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #3a3a52;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area p,
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul,
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    text-align: left;
+    color: #e0e0e0;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    margin-bottom: 5px;
+}
+
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .importify-instructions ol {
+    text-align: left;
+}
+
+/* Styles for AI Output Tab */
+.prompt-section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3a3a52;
+}
+
+.prompt-section:last-of-type {
+    border-bottom: none;
+}
+
+.prompt-section h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #e0e0e0;
+    font-size: 15px;
+    display: block;
+    margin-right: 0;
+}
+
+.prompt-textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    resize: vertical;
+    background-color: #242442;
+    color: #e0e0e0;
+}
+
+#save-prompts {
+    margin-top: 10px;
+}
+
+/* Utility class */
+.hidden {
+    display: none !important;
+}
+
+/* Red Button Style */
+.importify-red-button {
+    background-color: #E53935;
+    color: white;
+    margin-left: 5px;
+}
+
+.importify-red-button:hover:not(:disabled) {
+    background-color: #C62828;
+}
+
+.inline-prompt-buttons {
+    margin-top: 5px;
+    text-align: right;
+}
+
+.inline-prompt-buttons button {
+    margin-left: 5px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* Video thumbnail (replaces iframe) */
+.video-thumbnail-link {
+    display: block;
+    text-decoration: none;
+    margin: 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.video-thumbnail-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+.video-thumbnail-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+.video-thumbnail-link:hover .video-thumbnail-img {
+    opacity: 1;
+}
+.video-play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.2s ease;
+}
+.video-thumbnail-link:hover .video-play-overlay {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+.video-watch-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-family: 'Inter', sans-serif;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ===== THEME TOGGLE ===== */
+.importify-theme-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 10px 16px;
+    border-bottom: 1px solid #3a3a52;
+}
+
+.importify-theme-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.importify-theme-pill-toggle {
+    display: flex;
+    background: #242442;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.importify-theme-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #9ca3af !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    font-family: 'Inter', sans-serif;
+    position: static !important;
+    margin: 0 !important;
+    min-width: auto !important;
+    width: auto !important;
+}
+
+.importify-theme-pill::before {
+    display: none !important;
+}
+
+.importify-theme-pill svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.importify-theme-pill:hover,
+#importify-container .importify-theme-pill:hover,
+#importify-container .importify-theme-pill:focus,
+#importify-container .importify-theme-pill:active {
+    color: #e0e0e0 !important;
+}
+
+.importify-theme-pill.active,
+#importify-container .importify-theme-pill.active {
+    background: linear-gradient(135deg, #FF8C42, #F44336) !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+#importify-container .importify-theme-pill.active:hover,
+#importify-container .importify-theme-pill.active:focus {
+    color: #ffffff !important;
+}
+
+/* Light theme overrides for the toggle itself */
+[data-importify-theme="light"] .importify-theme-toggle-row {
+    border-bottom-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .importify-theme-label {
+    color: #1f2937;
+}
+
+[data-importify-theme="light"] .importify-theme-pill-toggle {
+    background: #ebebef;
+}
+
+[data-importify-theme="light"] .importify-theme-pill {
+    color: #6b7280 !important;
+}
+
+[data-importify-theme="light"] .importify-theme-pill:hover {
+    color: #1f2937 !important;
+}
+
+[data-importify-theme="light"] .importify-theme-pill.active {
+    color: #ffffff !important;
+}
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+
+/* --- Body & main container backgrounds --- */
+[data-importify-theme="light"] html,
+[data-importify-theme="light"] body {
+    background-color: #ffffff !important;
+}
+
+[data-importify-theme="light"] #importify-container {
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+/* --- Logo text --- */
+[data-importify-theme="light"] .importify-logo-wrapper .importify-logo-text {
+    color: #111827;
+}
+
+/* --- Close button: remove dark-mode invert filter --- */
+[data-importify-theme="light"] #importify-container #close-menu {
+    filter: none;
+}
+
+/* --- Tab menu --- */
+[data-importify-theme="light"] #importify-container #importify-tabmenu {
+    background-color: transparent;
+    box-shadow: none;
+    border-bottom-color: #d1d5db;
+}
+
+[data-importify-theme="light"] #importify-tabmenu div {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] #importify-tabmenu div.active {
+    color: #FF8C42;
+}
+
+/* --- Text container --- */
+[data-importify-theme="light"] #importify-container .textcontainer p.title {
+    color: #111827;
+}
+
+[data-importify-theme="light"] #importify-container .textcontainer p {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] #importify-container p {
+    color: #6b7280;
+}
+
+/* --- List items --- */
+[data-importify-theme="light"] #importify-container .textcontainer ul li {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] #importify-container .textcontainer ul li span {
+    color: #111827;
+}
+
+/* --- Support text --- */
+[data-importify-theme="light"] #importify-container .textcontainer p.supportText {
+    color: #6b7280;
+}
+
+/* --- Button border in popup --- */
+[data-importify-theme="light"] #importify-container button:not(.importify-add-button, .importify-reset-btn, .greenButton) {
+    border-color: #FF6B35;
+    color: #FF6B35;
+}
+
+/* --- Subtitle text (light) --- */
+[data-importify-theme="light"] #importify-container .subtitle {
+    color: #6b7280;
+}
+
+/* --- FAQ section --- */
+[data-importify-theme="light"] .faq-title {
+    color: #111827 !important;
+}
+
+[data-importify-theme="light"] .faq-item {
+    border-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .faq-question {
+    background-color: #f5f5f7;
+    color: #1f2937;
+}
+
+[data-importify-theme="light"] .faq-answer {
+    background-color: #f0f0f4;
+}
+
+[data-importify-theme="light"] .faq-steps li {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] .faq-steps strong {
+    color: #111827;
+}
+
+/* --- Settings tabs --- */
+[data-importify-theme="light"] #importify-container .importify-settings-tabs {
+    background: #ebebef;
+}
+
+[data-importify-theme="light"] #importify-container .importify-settings-tabs li {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] #importify-container .importify-settings-tabs li.active {
+    color: white;
+}
+
+/* --- Settings tab content preview area --- */
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area {
+    background-color: #f5f5f7;
+    border-color: #d1d5db;
+}
+
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area h3 {
+    color: #111827;
+}
+
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area p,
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul,
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    color: #1f2937;
+}
+
+/* --- Prompt section --- */
+[data-importify-theme="light"] .prompt-section {
+    border-bottom-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .prompt-section h4 {
+    color: #1f2937;
+}
+
+/* --- Prompt textarea --- */
+[data-importify-theme="light"] .prompt-textarea {
+    border-color: #d1d5db;
+    background-color: #f5f5f7;
+    color: #1f2937;
+}
+
+/* --- Video thumbnail --- */
+[data-importify-theme="light"] .video-watch-label {
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+}

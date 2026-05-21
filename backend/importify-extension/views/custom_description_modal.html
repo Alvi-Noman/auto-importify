@@ -1,0 +1,192 @@
+<div id="templates-modal" class="modal">
+  <div class="modal-content">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3 id="modal-title">Template Management</h3>
+      <span class="close" id="templates-modal-close">&times;</span>
+    </div>
+    
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <!-- Tabs navigation -->
+      <div class="templates-tabs">
+        <button class="templates-tab" data-tab="list-view">Templates List</button>
+        <button class="templates-tab active" data-tab="edit-view">Template Editor</button>
+      </div>
+      
+      <!-- List View -->
+      <div id="list-view" class="templates-tab-content">
+        <div class="templates-list-header">
+          <h4>Your Templates</h4>
+          <button id="add-new-template" class="btn btn-primary">Add New Template</button>
+        </div>
+        <div class="templates-search-wrapper">
+          <input type="text" id="templates-search" class="form-control" placeholder="Search templates...">
+        </div>
+        <div id="templates-list" class="templates-list">
+          <!-- Templates will be inserted here -->
+        </div>
+      </div>
+      
+      <!-- Edit View -->
+      <div id="edit-view" class="templates-tab-content active">
+        <form id="template-form">
+          <div class="form-group">
+            <label for="template-title">Template Title</label>
+            <input type="text" id="template-title" class="form-control" placeholder="Enter template title" required>
+          </div>
+          
+          <!-- AI Assistance Section -->
+          <div class="form-group collapsible-section">
+            <div class="collapsible-header" id="ai-assistance-header">
+              <h4 title="Use AI to generate a ready-to-edit description template using dynamic tokens like {{title}}, {{price}}, {{tags}}, and more. Customize it further with your style, audience, and language.">AI Assistance ✨ (Optional)</h4>
+              <span class="toggle-icon">▼</span>
+            </div>
+            <div class="collapsible-content" id="ai-assistance-content" style="display: none;">
+              <div class="form-group">
+                <label for="template-ai-language" class="lbl">Output Language</label>
+                <select id="template-ai-language" class="in form-control" style="width: 100%;">
+                  <option value="en">English</option>
+                  <option value="ar">Arabic</option>
+                  <option value="bg">Bulgarian</option>
+                  <option value="zh-CN">Chinese (Simplified)</option>
+                  <option value="cs">Czech</option>
+                  <option value="nl">Dutch</option>
+                  <option value="fr">French</option>
+                  <option value="de">German</option>
+                  <option value="he">Hebrew</option>
+                  <option value="hi">Hindi</option>
+                  <option value="hu">Hungarian</option>
+                  <option value="id">Indonesian</option>
+                  <option value="it">Italian</option>
+                  <option value="ja">Japanese</option>
+                  <option value="ko">Korean</option>
+                  <option value="pl">Polish</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="ro">Romanian</option>
+                  <option value="ru">Russian</option>
+                  <option value="es">Spanish</option>
+                  <option value="th">Thai</option>
+                  <option value="tr">Turkish</option>
+                  <option value="uk">Ukrainian</option>
+                  <option value="vi">Vietnamese</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="template-ai-brand-voice" class="lbl">Brand Voice <span style="color: #888; font-size: 85%; font-weight: normal;">(who you are)</span></label>
+                <select id="template-ai-brand-voice" class="in form-control" style="width: 100%;">
+                  <option value="bold">Bold (confident, direct, punchy)</option>
+                  <option value="friendly">Friendly (casual, warm, approachable)</option>
+                  <option value="luxury">Luxury (elegant, refined, premium)</option>
+                  <option value="honest">Honest (transparent, humble, clear)</option>
+                  <option value="witty">Witty (clever, playful, lightly humorous)</option>
+                  <option value="caring">Caring (gentle, empathetic, reassuring)</option>
+                  <option value="authoritative">Authoritative (knowledgeable, professional, factual)</option>
+                  <option value="playful">Playful (fun, upbeat, expressive)</option>
+                  <option value="minimalist">Minimalist (clean, simple, no fluff)</option>
+                  <option value="innovative">Innovative (modern, forward-thinking, creative)</option>
+                  <option value="edgy">Edgy (bold, rebellious, unconventional)</option>
+                  <option value="trustworthy">Trustworthy (reliable, grounded, safe)</option>
+                  <option value="adventurous">Adventurous (exciting, energetic, daring)</option>
+                  <option value="downtoearth">Down-to-Earth (real, relatable, unpretentious)</option>
+                  <option value="creative">Creative (imaginative, artistic, original)</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="template-ai-style" class="lbl">Style <span style="color: #888; font-size: 85%; font-weight: normal;">(how you talk)</span></label>
+                <select id="template-ai-style" class="in form-control" style="width: 100%;">
+                  <option value="professional">Professional</option>
+                  <option value="conversational">Conversational</option>
+                  <option value="seo">SEO-Optimized</option>
+                  <option value="technical">Technical</option>
+                  <option value="playful">Playful</option>
+                  <option value="persuasive">Persuasive</option>
+                  <option value="informative">Informative</option>
+                  <option value="minimalist">Minimalist</option>
+                  <option value="luxury">Luxury</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="storytelling">Storytelling</option>
+                  <option value="educational">Educational</option>
+                  <option value="trendy">Trendy</option>
+                  <option value="trust">Trust-Focused</option>
+                  <option value="comparison">Comparison</option>
+                  <option value="benefits">Benefits-First</option>
+                  <option value="question">Question-Based</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="template-ai-audience" class="lbl">Target Audience <span style="color: #888; font-size: 85%; font-weight: normal;">(who you're talking to)</span></label>
+                <select id="template-ai-audience" class="in form-control" style="width: 100%;">
+                  <option value="general">🛍 General Shoppers</option>
+                  <option value="auto">🚗 Auto & Gearheads</option>
+                  <option value="baby">🍼 Baby & Maternity Shoppers</option>
+                  <option value="beauty">💄 Beauty & Skincare Lovers</option>
+                  <option value="budget">💸 Budget-Conscious Buyers</option>
+                  <option value="cooking">👨‍🍳 Cooking & Food Lovers</option>
+                  <option value="creators">📷 Content Creators & Influencers</option>
+                  <option value="decor">🛋️ Interior Design & Decor Fans</option>
+                  <option value="diy">🛠 DIY & Tool Buyers</option>
+                  <option value="eco">🌿 Eco-Conscious Consumers</option>
+                  <option value="fitness">🏋️‍♀️ Fitness Enthusiasts</option>
+                  <option value="gamers">🎮 Gamers</option>
+                  <option value="gift">🎁 Gift Shoppers</option>
+                  <option value="hobby">🧠 Hobby & Craft Enthusiasts</option>
+                  <option value="home">🏠 Home & Kitchen Buyers</option>
+                  <option value="jewelry">💍 Jewelry Buyers</option>
+                  <option value="kids-fashion">🧒 Kids' Fashion</option>
+                  <option value="mens-accessories">⌚ Men's Accessories</option>
+                  <option value="mens-fashion">🧍‍♂️ Men's Fashion</option>
+                  <option value="office">📚 Office & School Use</option>
+                  <option value="outdoor">🏕️ Outdoor & Camping Enthusiasts</option>
+                  <option value="parents">🧒 Parents & Families</option>
+                  <option value="pets">🐾 Pet Owners</option>
+                  <option value="premium">💎 Premium Buyers</option>
+                  <option value="tech">📱 Tech & Gadget Fans</option>
+                  <option value="travel">✈️ Travelers & Explorers</option>
+                  <option value="wellness">🧘‍♀️ Wellness & Mindfulness Seekers</option>
+                  <option value="womens-accessories">👠 Women's Accessories</option>
+                  <option value="womens-fashion">🧍‍♀️ Women's Fashion</option>
+                </select>
+              </div>
+              
+              <div class="form-group" style="display: none;">
+                <label class="include-emojis-label" style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                  <input type="checkbox" id="template-ai-include-emojis" style="margin: 0;">
+                  <span>Include Emojis in Output</span>
+                </label>
+              </div>
+              
+              <div class="form-group">
+                <button type="button" id="suggest-with-ai" class="btn btn-primary">Generate template with AI</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Insert Token</label>
+            <div id="token-selector" class="token-selector">
+              <!-- Tokens will be inserted here -->
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="template-content">Template Content</label>
+            <div id="template-editor-container">
+              <textarea id="template-content" class="form-control template-editor"></textarea>
+            </div>
+          </div>
+          
+          <input type="hidden" id="template-id">
+          
+          <div class="form-actions">
+            <button type="button" id="cancel-template" class="btn btn-secondary">Cancel</button>
+            <button type="button" id="save-template" class="btn btn-primary">Save Template</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

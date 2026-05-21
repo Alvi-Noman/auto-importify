@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Importify Scraper Diagnostics</title>
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../libs/fonts/Inter.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../libs/fonts/JetBrainsMono.woff2') format('woff2');
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-deep: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #253347;
+    --bg-input: #0f172a;
+    --border-color: #334155;
+    --border-subtle: #1e293b;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #00d4ff;
+    --accent-blue-dim: rgba(0, 212, 255, 0.15);
+    --accent-blue-glow: rgba(0, 212, 255, 0.3);
+    --accent-green: #10b981;
+    --accent-green-dim: rgba(16, 185, 129, 0.15);
+    --accent-green-glow: rgba(16, 185, 129, 0.3);
+    --accent-orange: #f59e0b;
+    --accent-orange-dim: rgba(245, 158, 11, 0.15);
+    --accent-red: #ef4444;
+    --accent-red-dim: rgba(239, 68, 68, 0.15);
+    --radius: 0.625rem;
+    --radius-lg: 1rem;
+}
+
+::selection {
+    background: var(--accent-blue-dim);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header h1 .logo-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--accent-blue), #3b82f6);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 0 12px var(--accent-blue-glow);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ── Status Indicator ─────────────────────────────────── */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot.red {
+    background: var(--accent-red);
+    box-shadow: 0 0 8px var(--accent-red-dim);
+}
+
+.status-dot.green {
+    background: var(--accent-green);
+    animation: pulse-green 2s infinite;
+    box-shadow: 0 0 8px var(--accent-green-glow);
+}
+
+@keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-green-glow); }
+    50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+}
+
+/* ── Tab Navigation ───────────────────────────────────── */
+.tab-nav {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    position: sticky;
+    top: 53px;
+    z-index: 99;
+}
+
+.tab-btn {
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, text-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.tab-btn:hover {
+    color: var(--text-secondary);
+}
+
+.tab-btn.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+    text-shadow: 0 0 10px var(--accent-blue-glow);
+}
+
+.tab-btn .tab-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.tab-btn.active .tab-badge {
+    background: var(--accent-blue-dim);
+    color: var(--accent-blue);
+}
+
+.tab-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── Tab Panels ───────────────────────────────────────── */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: var(--bg-deep);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #33ddff;
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.btn-success {
+    background: var(--accent-green);
+    color: var(--bg-deep);
+    font-weight: 700;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #34d399;
+    box-shadow: 0 0 15px var(--accent-green-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    background: var(--accent-blue-dim);
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+/* ── Container ────────────────────────────────────────── */
+.container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ── Progress & Summary ───────────────────────────────── */
+.progress-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.summary-bar {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-bar .passed { color: var(--accent-green); }
+.summary-bar .warnings { color: var(--accent-orange); }
+.summary-bar .failed { color: var(--accent-red); }
+
+/* ── Tables ───────────────────────────────────────────── */
+.table-wrap {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow-x: auto;
+    margin-bottom: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead th {
+    background: rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+/* ── Marketplace Table ────────────────────────────────── */
+.mp-name {
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-primary);
+}
+
+.mp-host {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.tested-url {
+    display: block;
+    font-size: 11px;
+    color: var(--accent-blue);
+    opacity: 0.7;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: opacity 0.15s;
+}
+
+.tested-url:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.url-input {
+    width: 100%;
+    min-width: 280px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.url-input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px var(--accent-blue-dim);
+}
+
+.url-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.last-tested {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Results Table ────────────────────────────────────── */
+.result-cell {
+    text-align: center;
+    font-size: 15px;
+    min-width: 50px;
+}
+
+.result-cell.pass { color: var(--accent-green); }
+.result-cell.warn { color: var(--accent-orange); }
+.result-cell.fail { color: var(--accent-red); }
+.result-cell.skip { color: var(--text-muted); opacity: 0.4; }
+.result-cell.info {
+    color: var(--accent-blue);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.row-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.row-status.testing {
+    background: var(--accent-blue-dim);
+    color: var(--accent-blue);
+}
+
+.row-status.passed {
+    background: var(--accent-green-dim);
+    color: var(--accent-green);
+}
+
+.row-status.warning {
+    background: var(--accent-orange-dim);
+    color: var(--accent-orange);
+}
+
+.row-status.error {
+    background: var(--accent-red-dim);
+    color: var(--accent-red);
+}
+
+.row-status.idle {
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+}
+
+.copy-btn {
+    cursor: pointer;
+    font-size: 11px;
+    opacity: 0.5;
+    margin-left: 4px;
+    display: inline-block;
+    vertical-align: middle;
+    transition: opacity 0.15s;
+}
+
+.copy-btn:hover {
+    opacity: 1;
+}
+
+/* ── Spinner ──────────────────────────────────────────── */
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--accent-blue-dim);
+    border-top-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Expandable Detail Panel ──────────────────────────── */
+.results-row {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.results-row:hover {
+    background: rgba(0, 212, 255, 0.03) !important;
+}
+
+.detail-row td {
+    padding: 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-panel {
+    background: rgba(0,0,0,0.2);
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.detail-panel h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+}
+
+.detail-card .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.detail-card .value {
+    font-size: 13px;
+    color: var(--text-primary);
+    word-break: break-all;
+}
+
+.detail-card .source-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: var(--accent-blue-dim);
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.detail-desc-preview {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.debug-report {
+    background: #000000;
+    color: var(--accent-blue);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 600px;
+    overflow-y: auto;
+    margin: 0;
+}
+
+/* ── Section Headers ──────────────────────────────────── */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+    .header {
+        padding: 12px 16px;
+    }
+    .header h1 {
+        width: 100%;
+        font-size: 16px;
+    }
+    .tab-nav {
+        padding: 0 16px;
+        overflow-x: auto;
+    }
+    .tab-btn {
+        padding: 12px 16px;
+        font-size: 12px;
+    }
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ══════════════════════════════════════════ -->
+<div class="header">
+    <h1>
+        <span class="logo-icon">&#9881;</span>
+        Importify Scraper Diagnostics
+    </h1>
+    <div class="header-controls">
+        <span class="status-indicator" id="status-indicator">
+            <span class="status-dot red" id="status-dot"></span>
+            <span id="status-text">Connecting...</span>
+        </span>
+    </div>
+</div>
+
+<!-- ═══ TAB NAVIGATION ═════════════════════════════════ -->
+<div class="tab-nav" id="tab-nav">
+    <button class="tab-btn active" data-tab="testing">
+        Testing
+        <span class="tab-badge" id="tab-badge-testing">0</span>
+    </button>
+    <button class="tab-btn" data-tab="results">
+        Results
+        <span class="tab-badge" id="tab-badge-results">0</span>
+    </button>
+    <button class="tab-btn" data-tab="selectors">
+        Selector Audit
+        <span class="tab-badge" id="tab-badge-selectors">0</span>
+    </button>
+
+    <!-- Actions shown contextually -->
+    <div class="tab-actions" id="tab-actions-selectors" style="display:none;">
+        <span class="progress-text" id="selector-audit-progress"></span>
+    </div>
+    <div class="tab-actions" id="tab-actions-testing">
+        <span class="progress-text" id="auto-fetch-progress"></span>
+        <button class="btn btn-sm btn-outline" id="btn-auto-fetch">Auto-fetch URLs</button>
+        <span class="progress-text" id="test-all-progress"></span>
+        <label style="color:#8892a4;font-size:12px;margin-right:4px;">Parallel:</label>
+        <select id="parallel-count" style="background:#1a1f2e;color:#e2e8f0;border:1px solid #2d3548;border-radius:4px;padding:2px 6px;font-size:12px;margin-right:8px;">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+        <button class="btn btn-sm btn-success" id="btn-test-all">Test All</button>
+        <span class="progress-text" id="import-all-progress"></span>
+        <button class="btn btn-sm btn-success" id="btn-import-all" style="background:#10b981;border-color:#10b981;">Import All</button>
+    </div>
+    <div class="tab-actions" id="tab-actions-results" style="display:none;">
+        <div class="summary-bar" id="summary-bar" style="display:none;">
+            <span class="passed" id="sum-passed"></span>
+            <span class="warnings" id="sum-warnings"></span>
+            <span class="failed" id="sum-failed"></span>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ TAB PANELS ═════════════════════════════════════ -->
+
+<!-- ── Testing Panel ──────────────────────────────── -->
+<div class="tab-panel active" id="panel-testing">
+    <div class="container">
+        <div class="table-wrap">
+            <table id="marketplace-table">
+                <thead>
+                    <tr>
+                        <th style="width:170px;">Marketplace</th>
+                        <th>Test URL</th>
+                        <th style="width:140px;">Last Tested</th>
+                        <th style="width:120px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="marketplace-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ── Results Panel ──────────────────────────────── -->
+<div class="tab-panel" id="panel-results">
+    <div class="container">
+        <div class="table-wrap">
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th style="width:150px;">Marketplace</th>
+                        <th>Title</th>
+                        <th>Images</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Variants</th>
+                        <th>SKU</th>
+                        <th>Vendor</th>
+                        <th>Add Btn</th>
+                        <th>Video</th>
+                        <th style="width:110px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="results-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ── Selector Audit Panel ──────────────────────── -->
+<div class="tab-panel" id="panel-selectors">
+    <div class="container">
+        <p style="color:#8892a4;font-size:13px;margin:0 0 12px;">
+            Compares registry selectors against the live page DOM for each tested marketplace.
+            Run a test first, then check this tab to see which selectors hit or miss.
+        </p>
+        <div class="table-wrap">
+            <table id="selectors-table">
+                <thead>
+                    <tr>
+                        <th style="width:140px;">Marketplace</th>
+                        <th>Title</th>
+                        <th>Price</th>
+                        <th>Images</th>
+                        <th>Description</th>
+                        <th>Variants</th>
+                        <th>Vendor</th>
+                        <th>SKU</th>
+                        <th>Tags</th>
+                        <th style="width:80px;">Score</th>
+                    </tr>
+                </thead>
+                <tbody id="selectors-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ SCRIPTS ════════════════════════════════════════ -->
+<script src="../libs/js/selector-registry.js"></script>
+<script src="../libs/js/diagnostics-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,1216 @@
+/* Css For Button customisation script */
+:root {
+    --importify-primary-color: #FF6B35;
+    --importify-primary-gradient: linear-gradient(135deg, #FF8C42, #F44336);
+    --importify-secondary-color: #FF8C42;
+    --importify-text-color: #e0e0e0;
+    --importify-text-secondary: #9ca3af;
+    --importify-light-gray: #2a2a3e;
+    --importify-bg-primary: #1a1a2e;
+    --importify-bg-secondary: #242442;
+    --importify-bg-card: #2a2a3e;
+    --importify-border-color: #3a3a52;
+    --importify-hover-color: #32324a;
+}
+.importify-button-settings-container {
+    font-family: 'Inter', sans-serif;
+    color: var(--importify-text-color);
+    max-height: 70vh;
+    overflow-y: scroll;
+    padding: 7px;
+    position: relative;
+}
+
+.importify-button-settings-container .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #3a3a52;
+    position: unset;
+    height: auto;
+}
+
+.importify-button-settings-container .header img {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.importify-button-settings-container h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0px;
+}
+
+.importify-button-settings-container .preview-area {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #242442;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #3a3a52;
+}
+
+.importify-button-settings-container button.importify-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--importify-primary-color);
+    color: white;
+    min-width: 60px;
+    width: auto;
+    padding: 0px 10px;
+    height: 24px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+    opacity: 1;
+    transform-origin: center;
+    text-align: center;
+    transform: scale(1.3);
+}
+
+.importify-button-settings-container button.importify-add-button.sticky {
+    width: 24px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.importify-button-settings-container button.importify-add-button svg {
+    margin-right: 4px;
+    height: 12px;
+    width: 12px;
+}
+
+.importify-button-settings-container button.importify-add-button.sticky svg {
+    margin-right: 0;
+}
+
+.importify-button-settings-container button.importify-add-button.sticky span {
+    opacity: 0;
+    position: absolute;
+    transform: translateX(20px);
+}
+
+.importify-button-settings-container .preview-area:hover button.importify-add-button.sticky {
+    width: 60px;
+    padding: 0 8px;
+}
+
+.importify-button-settings-container .preview-area:hover button.importify-add-button.sticky svg {
+    margin-right: 4px;
+}
+
+.importify-button-settings-container .preview-area:hover button..importify-add-button.sticky span {
+    opacity: 1;
+    position: static;
+    transform: translateX(0);
+}
+
+.importify-button-settings-container .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.importify-button-settings-container .control-section {
+    background-color: #2a2a3e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.importify-button-settings-container .section-header {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 10px;
+    color: #9ca3af;
+}
+
+.importify-button-settings-container .control-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.importify-button-settings-container .control-group:last-child {
+    margin-bottom: 0;
+}
+
+.importify-button-settings-container .control-group label {
+    width: 130px;
+    font-size: 14px;
+    color: #e0e0e0;
+    text-align: left;
+}
+
+.importify-button-settings-container input[type="color"] {
+    width: 40px;
+    height: 32px;
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    background-color: #242442;
+}
+
+.importify-button-settings-container input[type="range"] {
+    width: 140px;
+    height: 5px;
+    -webkit-appearance: none;
+    background: #3a3a52;
+    outline: none;
+    border-radius: 5px;
+}
+
+.importify-button-settings-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--importify-primary-color);
+    cursor: pointer;
+}
+
+.importify-button-settings-container .value {
+    font-size: 12px;
+    color: #9ca3af;
+    width: 40px;
+    text-align: right;
+    margin-left: 8px;
+}
+
+.importify-button-settings-container input[type="text"], select {
+    width: 180px;
+    padding: 8px 10px;
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: #242442;
+    color: #e0e0e0;
+}
+
+.importify-button-settings-container input[type="text"]:focus, select:focus {
+    border-color: var(--importify-primary-color);
+}
+
+.importify-button-settings-container .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.importify-button-settings-container input[type="checkbox"] {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--importify-primary-color);
+}
+
+.importify-button-settings-container .save-btn {
+    margin-top: 20px;
+    background-color: var(--importify-secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.importify-button-settings-container .save-btn:hover {
+    background-color: #45a049;
+}
+
+.importify-button-settings-container .divider {
+    height: 1px;
+    background-color: #3a3a52;
+    margin: 16px 0;
+}
+
+.importify-button-settings-container button.importify-reset-btn {
+    background-color: #2a2a3e;
+    color: #9ca3af;
+    border: 1px solid #3a3a52;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    width: auto;
+    margin-top: 10px;
+    display: block;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.importify-button-settings-container button.importify-reset-btn:hover {
+    background-color: #3a3a52;
+}
+
+.importify-button-settings {
+    width: 510px;
+}
+
+/* Importify New Button Css */
+.importify-add-button-page {
+    position: fixed;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+    width: auto;
+    padding: 0px 10px;
+    height: 24px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+    transition: all 0.2s ease;
+    opacity: 1;
+    transform-origin: center;
+    margin: 20px;
+    transform: scale(1.3);
+}
+
+.importify-add-button-page:hover {
+    opacity: 1 !important;
+}
+
+.importify-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+}
+
+.importify-icon svg {
+    height: 12px;
+    width: 12px;
+}
+
+/* Loader animation */
+.importify-loader {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: importify-spin 0.8s linear infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes importify-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.importify-add-button-page.loading .importify-loader {
+    display: block;
+}
+
+.importify-add-button-page.loading .importify-icon,
+.importify-add-button-page.loading .importify-text {
+    visibility: hidden;
+}
+
+/* Basic positions */
+.importify-add-button-page.original {
+    top: 140px;
+    left: 0;
+    margin: 20px;
+}
+.importify-add-button-page.top-left {
+    top: 0;
+    left: 0;
+}
+
+.importify-add-button-page.top-right {
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    margin: 20px;
+}
+
+.importify-add-button-page.bottom-left {
+    bottom: 0;
+    left: 0;
+    top: auto;
+    right: auto;
+    margin: 20px;
+}
+
+.importify-add-button-page.bottom-right {
+    bottom: 0;
+    right: 0;
+    top: auto;
+    left: auto;
+    margin: 20px;
+}
+
+.importify-add-button-page.center-left {
+    top: 50%;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    transform-origin: left center;
+    transform: translateY(-50%) scale(1.2);
+    margin: 20px;
+}
+
+.importify-add-button-page.center-right {
+    top: 50%;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    transform-origin: right center;
+    transform: translateY(-50%) scale(1.2);
+    margin: 20px;
+}
+
+/* Sticky mode */
+.importify-add-button-page.sticky {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    overflow: hidden;
+    transition: width 0.3s ease, padding 0.3s ease;
+    margin: 0;
+    justify-content: center;
+    position: fixed;
+}
+
+.importify-add-button-page.sticky .importify-icon {
+    margin-right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.importify-add-button-page.sticky .importify-text {
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+    position: absolute;
+    left: 24px;
+}
+
+/* Left positioned sticky buttons */
+.importify-add-button-page.sticky.top-left,
+.importify-add-button-page.sticky.center-left,
+.importify-add-button-page.sticky.bottom-left {
+    left: 0;
+    transform-origin: left center;
+    border-radius: 0 4px 4px 0;
+}
+
+.importify-add-button-page.sticky.top-left {
+    top: 80px; /* Position away from the corner */
+}
+
+.importify-add-button-page.sticky.bottom-left {
+    bottom: 80px; /* Position away from the corner */
+}
+
+.importify-add-button-page.sticky.top-left .importify-text,
+.importify-add-button-page.sticky.center-left .importify-text,
+.importify-add-button-page.sticky.bottom-left .importify-text {
+    transform: translateX(-20px);
+    margin-left: 4px;
+    left: 20px; /* Position the text for left-sided buttons */
+}
+
+.importify-add-button-page.sticky.original:hover,
+.importify-add-button-page.sticky.top-left:hover,
+.importify-add-button-page.sticky.center-left:hover,
+.importify-add-button-page.sticky.bottom-left:hover {
+    width: 60px;
+    padding-right: 8px;
+    padding-left: 4px;
+    justify-content: flex-start;
+}
+
+.importify-add-button-page.sticky.original:hover .importify-icon,
+.importify-add-button-page.sticky.top-left:hover .importify-icon,
+.importify-add-button-page.sticky.center-left:hover .importify-icon,
+.importify-add-button-page.sticky.bottom-left:hover .importify-icon {
+    position: static;
+    transform: none;
+    margin-right: 4px;
+}
+
+.importify-add-button-page.sticky.original:hover .importify-text,
+.importify-add-button-page.sticky.top-left:hover .importify-text,
+.importify-add-button-page.sticky.center-left:hover .importify-text,
+.importify-add-button-page.sticky.bottom-left:hover .importify-text {
+    opacity: 1;
+    transform: translateX(0);
+    position: static;
+}
+
+/* Right positioned sticky buttons */
+.importify-add-button-page.sticky.top-right,
+.importify-add-button-page.sticky.center-right,
+.importify-add-button-page.sticky.bottom-right {
+    right: 0;
+    transform-origin: right center;
+    border-radius: 4px 0 0 4px;
+}
+
+.importify-add-button-page.sticky.top-right {
+    top: 80px; /* Position away from the corner */
+}
+
+.importify-add-button-page.sticky.bottom-right {
+    bottom: 80px; /* Position away from the corner */
+}
+
+.importify-add-button-page.sticky.top-right .importify-text,
+.importify-add-button-page.sticky.center-right .importify-text,
+.importify-add-button-page.sticky.bottom-right .importify-text {
+    transform: translateX(20px);
+    margin-right: 4px;
+    right: 20px; /* Position the text for right-sided buttons */
+    left: auto;
+}
+
+.importify-add-button-page.sticky.top-right:hover,
+.importify-add-button-page.sticky.center-right:hover,
+.importify-add-button-page.sticky.bottom-right:hover {
+    width: 60px;
+    padding-left: 8px;
+    padding-right: 4px;
+    justify-content: flex-end;
+}
+
+.importify-add-button-page.sticky.top-right:hover .importify-icon,
+.importify-add-button-page.sticky.center-right:hover .importify-icon,
+.importify-add-button-page.sticky.bottom-right:hover .importify-icon {
+    position: static;
+    transform: none;
+    margin-left: 4px;
+    order: 2;
+}
+
+.importify-add-button-page.sticky.top-right:hover .importify-text,
+.importify-add-button-page.sticky.center-right:hover .importify-text,
+.importify-add-button-page.sticky.bottom-right:hover .importify-text {
+    opacity: 1;
+    transform: translateX(0);
+    position: static;
+    order: 1;
+}
+
+.importify-add-button-page.sticky.top-right .importify-icon,
+.importify-add-button-page.sticky.center-right .importify-icon,
+.importify-add-button-page.sticky.bottom-right .importify-icon {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.importify-button-settings-container .hidden-markup-value {
+    display: none;
+}
+#importify-container .importify-button-settings-container .preview-area h3 {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    margin: 0px;
+    margin-bottom: 5px;
+    color: #e0e0e0;
+}
+
+#importify-container .importify-button-settings-container .preview-area p {
+    font-size: 12px;
+    color: #9ca3af;
+    text-align: left;
+    margin: 0px;
+    margin-bottom: 15px;
+}
+
+#importify-container .importify-button-settings-container .importify-input-suffix {
+    width: 50px;
+    background-color: #2a2a3e;
+    border: 1px solid #3a3a52;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #9ca3af;
+    height: 32px;
+}
+
+#importify-container .importify-button-settings-container input.markup-input-field {
+    width: 130px;
+}
+
+/* Settings Sections */
+.importify-settings-section {
+    margin-bottom: 20px;
+}
+
+.importify-settings-section h3 {
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.importify-setting-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.importify-setting-row label {
+    min-width: 120px;
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+/* ----- Start: Styles copied from importify-translation-tab.html ----- */
+.importify-note {
+    background-color: rgba(255, 140, 66, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #e0e0e0;
+    line-height: 1.4;
+    border: 1px solid rgba(255, 140, 66, 0.3);
+}
+
+.importify-note strong {
+    font-weight: bold;
+}
+
+.importify-api-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #3a3a52;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-family: monospace;
+    background-color: #242442;
+    color: #e0e0e0;
+}
+
+.importify-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.importify-blue-button,
+.importify-gray-button { /* Combined common styles */
+    border: none;
+    border-radius: 3px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.importify-blue-button:disabled,
+.importify-gray-button:disabled { /* Style for disabled action buttons */
+     opacity: 0.7;
+     cursor: not-allowed;
+}
+
+.importify-blue-button {
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+
+.importify-gray-button {
+    background-color: #2a2a3e;
+    color: #e0e0e0;
+    border: 1px solid #3a3a52;
+}
+
+.importify-blue-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #F44336, #FF8C42);
+}
+
+.importify-gray-button:hover:not(:disabled) {
+    background-color: #3a3a52;
+    border-color: #4a4a62;
+}
+
+.importify-instructions {
+    background-color: #242442;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #FF6B35;
+    margin-bottom: 20px;
+}
+
+.importify-instructions h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.importify-instructions ol {
+    margin-left: 20px;
+    padding-left: 5px;
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.importify-instructions li {
+    margin-bottom: 8px; /* Increased spacing */
+}
+
+.importify-instructions a {
+    color: #FF8C42;
+    text-decoration: none;
+}
+.importify-instructions a:hover {
+    text-decoration: underline;
+}
+
+.importify-cost-info {
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 0;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid #3a3a52;
+    line-height: 1.5;
+}
+
+.importify-status-message {
+    margin-top: -10px; /* Pull up slightly below buttons */
+    margin-bottom: 15px; /* Space below message */
+    padding: 10px 12px;
+    border-radius: 4px;
+    display: none;
+    font-size: 14px;
+    border: 1px solid transparent; /* Base border */
+}
+
+.importify-status-message.success {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #66bb6a;
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+.importify-status-message.error {
+    background-color: rgba(244, 67, 54, 0.15);
+    color: #ef5350;
+    border-color: rgba(244, 67, 54, 0.3);
+}
+
+.importify-status-message.testing {
+    background-color: rgba(255, 140, 66, 0.15);
+    color: #FF8C42;
+    border-color: rgba(255, 140, 66, 0.3);
+}
+
+#importify-container .importify-button-settings-container button.importify-blue-button,
+#importify-container .importify-button-settings-container button.importify-gray-button { /* Combined common styles */
+    border: none;
+    border-radius: 3px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-align: center !important;
+}
+#importify-container .importify-button-settings-container button.importify-blue-button:disabled,
+#importify-container .importify-button-settings-container button.importify-gray-button:disabled { /* Style for disabled action buttons */
+     opacity: 0.7;
+     cursor: not-allowed;
+}
+
+#importify-container .importify-button-settings-container button.importify-blue-button {
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+
+#importify-container .importify-button-settings-container button.importify-gray-button {
+    background-color: #2a2a3e;
+    color: #e0e0e0;
+    border: 1px solid #3a3a52;
+}
+
+#importify-container .importify-button-settings-container button.importify-blue-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #F44336, #FF8C42);
+}
+
+#importify-container .importify-button-settings-container button.importify-gray-button:hover:not(:disabled) {
+    background-color: #32324a;
+    border-color: #4a4a62;
+}
+/* ----- End: Styles from translation tab ----- */
+
+/* Translation Controls */
+.translation-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.translation-label {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.language-select {
+  appearance: none;
+  background: #242442 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='5'><path d='M0 0 L10 0 L5 5 Z' fill='%239ca3af'/></svg>") no-repeat;
+  background-position: right 8px center;
+  padding: 6px 28px 6px 12px;
+  border: 1px solid #3a3a52;
+  border-radius: 4px;
+  height: 32px;
+  min-width: 120px;
+  font-size: 14px;
+  color: #e0e0e0;
+  cursor: pointer;
+}
+
+.language-select:hover {
+  border-color: #4a4a62;
+}
+
+.language-select:focus {
+  outline: none;
+  border-color: #FF6B35;
+}
+
+.translate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #FF8C42, #F44336);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.translate-button:hover {
+  background: linear-gradient(135deg, #F44336, #FF8C42);
+}
+
+.translate-button:disabled {
+  background: #3a3a52;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.translate-button .loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+#importifyContainer div.translateTitle {
+    position: relative;
+    min-height: 50px;
+    line-height: 50px;
+}
+
+/* ===== LIGHT THEME OVERRIDES ===== */
+
+/* --- Override CSS Variables --- */
+[data-importify-theme="light"] {
+    --importify-text-color: #1f2937;
+    --importify-text-secondary: #6b7280;
+    --importify-light-gray: #ebebef;
+    --importify-bg-primary: #ffffff;
+    --importify-bg-secondary: #f5f5f7;
+    --importify-bg-card: #ebebef;
+    --importify-border-color: #d1d5db;
+    --importify-hover-color: #e2e2ea;
+}
+
+/* --- Header border --- */
+[data-importify-theme="light"] .importify-button-settings-container .header {
+    border-bottom-color: #d1d5db;
+}
+
+/* --- Preview area --- */
+[data-importify-theme="light"] .importify-button-settings-container .preview-area {
+    background-color: #f5f5f7;
+    border-color: #d1d5db;
+}
+
+/* --- Control section --- */
+[data-importify-theme="light"] .importify-button-settings-container .control-section {
+    background-color: #ebebef;
+}
+
+/* --- Section header text --- */
+[data-importify-theme="light"] .importify-button-settings-container .section-header {
+    color: #6b7280;
+}
+
+/* --- Control group label --- */
+[data-importify-theme="light"] .importify-button-settings-container .control-group label {
+    color: #1f2937;
+}
+
+/* --- Color input --- */
+[data-importify-theme="light"] .importify-button-settings-container input[type="color"] {
+    border-color: #d1d5db;
+    background-color: #f5f5f7;
+}
+
+/* --- Range input track --- */
+[data-importify-theme="light"] .importify-button-settings-container input[type="range"] {
+    background: #d1d5db;
+}
+
+/* --- Value text --- */
+[data-importify-theme="light"] .importify-button-settings-container .value {
+    color: #6b7280;
+}
+
+/* --- Text input & select --- */
+[data-importify-theme="light"] .importify-button-settings-container input[type="text"],
+[data-importify-theme="light"] select {
+    border-color: #d1d5db;
+    background-color: #f5f5f7;
+    color: #1f2937;
+}
+
+/* --- Divider --- */
+[data-importify-theme="light"] .importify-button-settings-container .divider {
+    background-color: #d1d5db;
+}
+
+/* --- Reset button --- */
+[data-importify-theme="light"] .importify-button-settings-container button.importify-reset-btn {
+    background-color: #ebebef;
+    color: #6b7280;
+    border-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .importify-button-settings-container button.importify-reset-btn:hover {
+    background-color: #d1d5db;
+}
+
+/* --- Preview area h3 / p --- */
+[data-importify-theme="light"] #importify-container .importify-button-settings-container .preview-area h3 {
+    color: #1f2937;
+}
+
+[data-importify-theme="light"] #importify-container .importify-button-settings-container .preview-area p {
+    color: #6b7280;
+}
+
+/* --- Input suffix --- */
+[data-importify-theme="light"] #importify-container .importify-button-settings-container .importify-input-suffix {
+    background-color: #ebebef;
+    border-color: #d1d5db;
+    color: #6b7280;
+}
+
+/* --- Settings section headings --- */
+[data-importify-theme="light"] .importify-settings-section h3 {
+    color: #111827;
+}
+
+/* --- Setting row label --- */
+[data-importify-theme="light"] .importify-setting-row label {
+    color: #1f2937;
+}
+
+/* --- Note --- */
+[data-importify-theme="light"] .importify-note {
+    color: #1f2937;
+}
+
+/* --- API input --- */
+[data-importify-theme="light"] .importify-api-input {
+    border-color: #d1d5db;
+    background-color: #f5f5f7;
+    color: #1f2937;
+}
+
+/* --- Gray button --- */
+[data-importify-theme="light"] .importify-gray-button {
+    background-color: #ebebef;
+    color: #1f2937;
+    border-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .importify-gray-button:hover:not(:disabled) {
+    background-color: #d1d5db;
+    border-color: #b0b5be;
+}
+
+/* --- Instructions --- */
+[data-importify-theme="light"] .importify-instructions {
+    background-color: #f5f5f7;
+}
+
+[data-importify-theme="light"] .importify-instructions h3 {
+    color: #111827;
+}
+
+[data-importify-theme="light"] .importify-instructions ol {
+    color: #6b7280;
+}
+
+/* --- Cost info --- */
+[data-importify-theme="light"] .importify-cost-info {
+    color: #6b7280;
+    border-top-color: #d1d5db;
+}
+
+/* --- Container gray button overrides --- */
+[data-importify-theme="light"] #importify-container .importify-button-settings-container button.importify-gray-button {
+    background-color: #ebebef;
+    color: #1f2937;
+    border-color: #d1d5db;
+}
+
+[data-importify-theme="light"] #importify-container .importify-button-settings-container button.importify-gray-button:hover:not(:disabled) {
+    background-color: #e2e2ea;
+    border-color: #b0b5be;
+}
+
+/* --- Translation controls --- */
+[data-importify-theme="light"] .translation-label {
+    color: #6b7280;
+}
+
+[data-importify-theme="light"] .language-select {
+    background-color: #f5f5f7;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='5'><path d='M0 0 L10 0 L5 5 Z' fill='%236b7280'/></svg>");
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+[data-importify-theme="light"] .language-select:hover {
+    border-color: #b0b5be;
+}
+
+/* --- Translate button disabled --- */
+[data-importify-theme="light"] .translate-button:disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+}
+
+/* --- Prompt section --- */
+[data-importify-theme="light"] .prompt-section {
+    border-bottom-color: #d1d5db;
+}
+
+[data-importify-theme="light"] .prompt-section h4 {
+    color: #1f2937;
+}
+
+/* --- Prompt textarea --- */
+[data-importify-theme="light"] .prompt-textarea {
+    border-color: #d1d5db;
+    background-color: #f5f5f7;
+    color: #1f2937;
+}
+
+/* Settings Tabs (shared between popup and content script) */
+#importify-container .importify-settings-tabs {
+    margin: 0px;
+    padding: 3px;
+    width: auto;
+    display: inline-flex;
+    list-style-type: none;
+    background: #2a2a45;
+    border-radius: 8px;
+}
+#importify-container .importify-settings-tabs li {
+    display: inline-block;
+    list-style-type: none;
+    margin: 0px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #9ca3af;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+#importify-container .importify-settings-tabs li.active {
+    border-radius: 6px;
+    background: linear-gradient(135deg, #FF8C42, #F44336);
+    color: white;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content {
+    display: none;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content.importify-settings-tab-content-active {
+    display: block;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area {
+    background-color: #242442;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #3a3a52;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area p,
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul,
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    text-align: left;
+    color: #e0e0e0;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+#importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    margin-bottom: 5px;
+}
+/* Light theme overrides */
+[data-importify-theme="light"] #importify-container .importify-settings-tabs {
+    background: #ebebef;
+}
+[data-importify-theme="light"] #importify-container .importify-settings-tabs li {
+    color: #6b7280;
+}
+[data-importify-theme="light"] #importify-container .importify-settings-tabs li.active {
+    color: white;
+}
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area {
+    background-color: #f5f5f7;
+    border-color: #d1d5db;
+}
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area h3 {
+    color: #111827;
+}
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area p,
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area ul,
+[data-importify-theme="light"] #importify-container .importify-settings-tabs-container .importify-settings-tab-content .preview-area li {
+    color: #1f2937;
+}
+
+/* Theme Toggle (shared between popup and content script) */
+.importify-theme-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #3a3a52;
+}
+.importify-theme-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+.importify-theme-pill-toggle {
+    display: flex;
+    background: #242442;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+.importify-theme-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #9ca3af !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    font-family: 'Inter', sans-serif;
+    position: static !important;
+    margin: 0 !important;
+    min-width: auto !important;
+    width: auto !important;
+}
+.importify-theme-pill::before {
+    display: none !important;
+}
+.importify-theme-pill svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.importify-theme-pill:hover,
+#importify-container .importify-theme-pill:hover,
+#importify-container .importify-theme-pill:focus,
+#importify-container .importify-theme-pill:active {
+    color: #e0e0e0 !important;
+}
+.importify-theme-pill.active,
+#importify-container .importify-theme-pill.active {
+    background: linear-gradient(135deg, #FF8C42, #F44336) !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+#importify-container .importify-theme-pill.active:hover,
+#importify-container .importify-theme-pill.active:focus {
+    color: #ffffff !important;
+}
+[data-importify-theme="light"] .importify-theme-toggle-row {
+    border-bottom-color: #d1d5db;
+}
+[data-importify-theme="light"] .importify-theme-label {
+    color: #1f2937;
+}
+[data-importify-theme="light"] .importify-theme-pill-toggle {
+    background: #ebebef;
+}
+[data-importify-theme="light"] .importify-theme-pill {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] .importify-theme-pill:hover {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] .importify-theme-pill.active {
+    color: #ffffff !important;
+}

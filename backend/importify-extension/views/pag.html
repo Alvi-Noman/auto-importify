@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html  ng-app="app">
+<head>
+	<meta charset="UTF-8">
+	<title>Importify</title>
+	<script type="text/javascript" src="libs/jquery.js"></script>
+	<script type="text/javascript" src="libs/angular.min.js"></script>
+	<script type="text/javascript" src="libs/ui-bootstrap-tpls-1.1.1.min.js"></script>
+	<script type="text/javascript" src="libs/moment.min.js"></script>
+	<script type="text/javascript" src="logic.js"></script>
+	<!--<script type="text/javascript" src="sumiti.js"></script>-->
+	<link rel="stylesheet" href="libs/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" href="libs/bootstrap/css/bootstrap-theme.min.css">
+	<script src="libs/bootstrap/js/bootstrap.min.js"></script>
+
+	<style>
+		body{
+			background-color:gainsboro;
+		}
+		input{
+			width: 250px;
+			padding: 6px 12px;
+			font-size: 14px;
+			line-height: 1.42857143;
+			color: #555;
+			background-color: #fff;
+			background-image: none;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			box-shadow: inset -4px 3px 3px rgba(0,0,0,.075);
+			transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+		}
+		
+		#btnHolder{
+			text-align:center;
+		}
+		#con{
+			text-align:center;
+			margin-top:15%;
+		}
+		div{
+			margin-bottom:15px;
+		}
+		label{
+			text-shadow: 1px 1px 1px;
+			font-size: 140%;
+		}
+		#invalid{
+			color:#843534;
+			font-size: 100%;
+			display:none;
+		}
+		td {
+			max-width: 250px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		tr td:first-child{
+			width:1%;
+			white-space:nowrap;
+		}
+		th{
+			text-align:center;
+		}
+
+		table.table{
+			width: 70%;
+			margin: 0 auto;
+			border: 1px solid grey;
+		}
+		#historyTitle{
+			padding-top:50px;
+			padding-bottom:20px;
+		}
+		#csHolder{
+			margin-top:50px;
+			margin-bottom:50px;
+		}
+		#searchClear{
+			position: absolute;
+			right: 10px;
+			top: 0;
+			bottom: 0;
+			height: 14px;
+			margin: auto;
+			font-size: 14px;
+			cursor: pointer;
+			color: #FF6905;
+		}
+		#searchCon{
+			position:relative;
+			display:inline-block;
+			margin-bottom:40px;
+		}
+		#historyList{
+			display:none;
+			text-align:center;
+		}
+		#con{
+			display:none;
+		}
+		#changeStoreCon{
+			position: absolute;
+			display: inline-block;
+			right: 20px;
+			top: 20px;
+		}
+		table.table a
+		{
+			color:brown;
+		}
+		.pagination>.active>a, .pagination>.active>a:focus, .pagination>.active>a:hover, .pagination>.active>span, .pagination>.active>span:focus, .pagination>.active>span:hover
+		{
+			    background-color: brown!important;
+				border-color: brown!important;
+		}
+		button#changeStore {
+		background: brown;
+		color: white;
+		}
+		button#done {
+     background: brown;
+      color: white;
+		}
+		#upgrade{
+			position: absolute;
+			left: 150px;
+			top: 58px;
+			display: none;
+		}
+		#upgrade_gold{
+			position: absolute;
+			left: 150px;
+			top: 58px;
+			display: none;
+		}
+		#text{
+			float: left;
+			position: absolute;
+			top: 20px;
+			left: 82px;
+			font-weight: 700;
+			display: none;
+		}
+		#text_gold{
+			float: left;
+			position: absolute;
+			top: 20px;
+			left: 82px;
+			font-weight: 700;
+			display: none;
+		}
+        .current{
+            position: absolute;
+            top: 18px;
+            left: 206px;
+
+        }
+		/*#orders{*/
+			/*position: absolute;*/
+			/*right: 77%;*/
+		/*}*/
+	</style>
+
+
+</head>
+<body ng-controller="mainController">
+
+	<div id="con">
+		<div><label>Add your store's link below</label></div>
+		<div><label id="invalid">Invalid link, <span id="neutru">the expected format is</span> <strong id="format">store-name.myshopify.com</strong><label></div>
+		<div><input type="text" id="shop" placeholder="store-name.myshopify.com"/></div>
+		<div id='btnHolder'><button id="done" class="btn"><strong>Submit</strong></button></div>
+	</div>
+
+	<div id="historyList">
+		<div id="changeStoreCon"><span ng-if="store">Current store&nbsp;<strong>{{store}}</strong></span><br><br><button id="changeStore" class="btn">Change Store</button></div>
+		<div id="historyTitle"><label>History</label></div>
+        <h4 class="current"></h4>
+        <div id = "upgrade" >
+			<a class="subscribe"><button  class="btn btn-success">Upgrade To Importify Premium</button></a>
+			<p style="margin-top: 4%; text-align: center;">Premium members can import from <a target="_blank" href ='https://www.importify.net/how-do-i-import-products-to-my-store/'> Aliexpress,Amazon,eBay</a><br>
+				Have Questions? Check our<a target="_blank" href="https://www.importify.net/help/"> Help Center</a></p>
+		</div>
+		<div id = "upgrade_gold" >
+            <a class="subscribe"><button  class="btn btn-success">Upgrade To Importify Gold</button></a>
+			<p style="margin-top: 4%; text-align: center;">Gold members have <br>access to Aliexpress,Amazon,eBay<a target="_blank" href ='https://importify.net/how-do-i-fulfill-order-using-importify/'> Order fulfillment</a><br>
+				Have Questions? Check our<a target="_blank" href="https://www.importify.net/help/"> Help Center</a></p>
+		</div>		<div id="searchCon" ng-show="allBackup.length > 0"><input ng-model="searchFor" placeholder="Search" ng-change="search()"/><span id="searchClear" class="searchclear glyphicon glyphicon-remove-circle ng-scope" ng-click="searchFor='';search()"></span></div>
+		<table class="table table-striped"  ng-if="store && entries.length > 0">
+			<thead>
+				<tr>
+					<th>Added on</th>
+					<th>Source</th>
+					<th>SKU</th>
+					<th>Name</th>
+					<th ng-if="plan>1" class="order_remove"><button ng-click="productOrders(entries)"  type="button" id="orders" class="btn btn-primary order_remove btn-md sync">View Orders </button></th>
+					<th><button ng-click="delete()"  type="button" id="delete" class="btn btn-primary btn-md sync">Delete </button></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr ng-repeat="entry in entries" ng-if="entry.remove!=true">
+					<td>{{entry.date}}</td>
+					<td>{{entry.link.split('//')[1].replace('www.','').split('/')[0]}}</td>
+					<td>{{entry.sku}}</td>
+					<td><a target="_blank" href="{{entry.link}}" title="{{entry.link}}">{{entry.name?entry.name:entry.link}}</a></td>
+					<td  ng-if="plan>1" class="order_remove" style="width:130px;"><button class="btn btn-default" ng-disabled="entry.orders.length == 0" ng-click="showOrders(entry)">Orders <span ng-if="entry.orders.length > 0" style="color:red;">{{entry.orders.length}}</span> <span ng-if="entry.orders.length == 0">0</span></button></td>
+					<td width="10%"><input type="checkbox" class="delete" style="width:14%" name="{{entry.id}}"></td>
+				</tr>
+			</tbody>
+		</table>
+		<div ng-if="!store || allBackup.length == 0 ">No products were added</div>
+		<div ng-if="entries.length == 0 && searchFor && searchFor.length > 0">No results for "{{searchFor}}"</div>
+		<div id="pagination"   ng-show="allEntries.length > 0"
+			style="text-align: center;">
+			<uib-pagination boundary-links="true" max-size="10"
+			total-items="allEntries.length" ng-change="pageChanged()"
+			ng-model="currentPage" class="pagination-sm"
+			items-per-page="itemsPerPage" previous-text="&lsaquo;"
+			next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></uib-pagination>
+		</div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<style type="text/css">
+        .importify-modal {
+            border-radius: 12px;
+            width: 340px;
+            overflow: hidden;
+            animation: importifyModalFadeIn 0.3s ease-out;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: fixed;
+            top: 20px;
+            right: 100px;
+            z-index: 2147483646;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes importifyModalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .importify-modal-header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px 12px 0;
+        }
+
+        .importify-modal-header .close-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #777;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .importify-modal-header .close-button:hover {
+            color: #333;
+        }
+
+        .importify-modal-body {
+            padding: 4px 24px 24px;
+            text-align: center;
+        }
+
+        .importify-modal-title {
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .importify-modal-message {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .importify-button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .importify-button {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .importify-button-primary {
+            background-color: #ff6b6b;
+            color: white!important;
+            border: none;
+        }
+
+        .importify-button-primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Dark mode */
+        [data-importify-theme="dark"] .importify-modal {
+            background-color: #1e2028;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        [data-importify-theme="dark"] .importify-modal-header .close-button {
+            color: #aaa;
+        }
+        [data-importify-theme="dark"] .importify-modal-header .close-button:hover {
+            color: #e0e0e0;
+        }
+        [data-importify-theme="dark"] .importify-modal-title {
+            color: #e0e0e0;
+        }
+        [data-importify-theme="dark"] .importify-modal-message {
+            color: #b0b0b0;
+        }
+</style>
+<div class="importify-modal">
+    <div class="importify-modal-header">
+        <button class="close-button close_importify_popup">&times;</button>
+    </div>
+    <div class="importify-modal-body">
+        <h2 class="importify-modal-title">Price Issue</h2>
+        <p class="importify-modal-message">We couldn't get the price from this product, please change the "product cost" manually.</p>
+
+        <div class="importify-button-container">
+            <button class="importify-button importify-button-primary close_importify_popup">Ok, I Understand</button>
+        </div>
+    </div>
+</div>

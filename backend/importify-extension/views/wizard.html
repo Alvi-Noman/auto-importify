@@ -1,0 +1,391 @@
+<!-- Perfect Product Wizard Overlay -->
+<div id="importify-wizard-overlay">
+  <div id="importify-wizard">
+
+    <!-- Header -->
+    <div class="wizard-header">
+      <div class="wizard-header-left">
+        <svg class="wizard-header-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42" opacity="0.9"/>
+          <path d="M12 2L13.09 5.26L16 6.27L13.55 8.97L14.18 12L12 10.9L9.82 12L10.45 8.97L8 6.27L10.91 5.26L12 2Z" fill="#FFB07A"/>
+        </svg>
+        <h2 class="wizard-title">AI Perfect Product</h2>
+        <div class="wizard-tooltip-wrap" style="margin-left: 2px;">
+          <svg class="wizard-tooltip-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#6b7280" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div class="wizard-tooltip-box" style="width: 320px;">
+            Perfect Product turns raw marketplace listings into optimized, store-ready products in 6 steps. AI cleans your title, rewrites your description, curates images, sets smart pricing, and handles SEO &mdash; so every product you import looks like you spent an hour on it.
+          </div>
+        </div>
+      </div>
+      <button class="wizard-close-btn" id="wizard-close-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="wizard-steps-bar">
+      <div class="wizard-step-item" data-step="1">
+        <div class="wizard-step-circle active">
+          <span class="wizard-step-num">1</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">Title</span>
+      </div>
+      <div class="wizard-step-line" data-after="1"></div>
+      <div class="wizard-step-item" data-step="2">
+        <div class="wizard-step-circle">
+          <span class="wizard-step-num">2</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">Description</span>
+      </div>
+      <div class="wizard-step-line" data-after="2"></div>
+      <div class="wizard-step-item" data-step="3">
+        <div class="wizard-step-circle">
+          <span class="wizard-step-num">3</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">Images</span>
+      </div>
+      <div class="wizard-step-line" data-after="3"></div>
+      <div class="wizard-step-item" data-step="4">
+        <div class="wizard-step-circle">
+          <span class="wizard-step-num">4</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">Pricing</span>
+      </div>
+      <div class="wizard-step-line" data-after="4"></div>
+      <div class="wizard-step-item" data-step="5">
+        <div class="wizard-step-circle">
+          <span class="wizard-step-num">5</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">SEO</span>
+      </div>
+      <div class="wizard-step-line" data-after="5"></div>
+      <div class="wizard-step-item" data-step="6">
+        <div class="wizard-step-circle">
+          <span class="wizard-step-num">6</span>
+          <svg class="wizard-step-check" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="wizard-step-label">Import</span>
+      </div>
+    </div>
+
+    <!-- Step Content Area -->
+    <div class="wizard-body">
+
+      <!-- ========== STEP 1: TITLE ========== -->
+      <div class="wizard-step-panel" id="wizard-step-1">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+          <h3>Optimize Your Title</h3>
+          <div class="wizard-tooltip-wrap">
+            <svg class="wizard-tooltip-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#6b7280" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="wizard-tooltip-box">
+              <strong>What we optimize:</strong>
+              <ul>
+                <li>Remove junk text (FREE SHIPPING, HOT SALE, years)</li>
+                <li>Strip keyword stuffing &amp; repeated words</li>
+                <li>Keep titles under 70 characters for SEO</li>
+                <li>Add your brand name (Title 1 only)</li>
+                <li>3 angles: spec-focused, benefit-focused, clean</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <label class="wizard-field-label">Original Title</label>
+        <div class="wizard-original-box" id="wizard-original-title"></div>
+        <div class="wizard-badges" id="wizard-title-issues"></div>
+
+        <div class="wizard-divider"></div>
+
+        <label class="wizard-field-label">AI Suggestions</label>
+        <div class="wizard-ai-loading" id="wizard-title-loading" style="display:none;">
+          <div class="wizard-spinner"></div>
+          <span>Generating title suggestions...</span>
+        </div>
+        <div class="wizard-suggestions" id="wizard-title-suggestions"></div>
+        <div class="wizard-actions-row">
+          <button class="wizard-ghost-btn" id="wizard-title-regenerate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+            Regenerate
+          </button>
+          <a href="#" class="wizard-edit-link" id="wizard-edit-manually-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Edit manually
+          </a>
+        </div>
+        <div class="wizard-custom-title-section" id="wizard-custom-title-section" style="display:none;">
+          <input type="text" class="wizard-input" id="wizard-custom-title" placeholder="Type a custom title...">
+          <div class="wizard-custom-char-count" id="wizard-custom-char-count"></div>
+        </div>
+      </div>
+
+      <!-- ========== STEP 2: DESCRIPTION ========== -->
+      <div class="wizard-step-panel" id="wizard-step-2" style="display:none;">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+          <h3>Improve Your Description</h3>
+          <div class="wizard-tooltip-wrap">
+            <svg class="wizard-tooltip-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#6b7280" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="wizard-tooltip-box">
+              <strong>What we optimize:</strong>
+              <ul>
+                <li>Rewrite supplier copy into buyer-focused benefits</li>
+                <li>Match your brand voice</li>
+                <li>Keep descriptions concise (30&ndash;150 words)</li>
+                <li>Remove supplier jargon</li>
+                <li>Separate marketing copy from clean spec table</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div class="wizard-toggle-group" style="margin-bottom:0;">
+            <button class="wizard-toggle-btn active" id="wizard-desc-toggle-original">Original</button>
+            <button class="wizard-toggle-btn" id="wizard-desc-toggle-ai">AI Improved</button>
+          </div>
+          <label class="wizard-checkbox-label" style="margin:0;">
+            <input type="checkbox" id="wizard-desc-keep-specs" checked>
+            <span>Keep spec tables & bullet lists</span>
+          </label>
+        </div>
+
+        <div class="wizard-desc-preview" id="wizard-desc-preview"></div>
+        <div class="wizard-desc-word-count" id="wizard-desc-word-count" style="display:none;"></div>
+
+        <div class="wizard-ai-loading" id="wizard-desc-loading" style="display:none;">
+          <div class="wizard-spinner"></div>
+          <span>Improving description...</span>
+        </div>
+
+        <div class="wizard-row" style="margin-top: 12px; align-items: flex-end;">
+          <div class="wizard-row-item">
+            <label class="wizard-field-label-sm">Brand Voice</label>
+            <select class="wizard-select" id="wizard-desc-voice">
+              <option value="bold">Bold</option>
+              <option value="friendly">Friendly</option>
+              <option value="luxury">Luxury</option>
+              <option value="minimalist">Minimalist</option>
+              <option value="playful">Playful</option>
+            </select>
+          </div>
+          <div class="wizard-row-item" style="flex:0 0 auto; text-align:right;">
+            <button class="wizard-ghost-btn" id="wizard-desc-regenerate" style="margin:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+              Regenerate
+            </button>
+          </div>
+        </div>
+
+        <p class="wizard-tip">Tip: The AI rewrites marketing copy while preserving technical specifications.</p>
+      </div>
+
+      <!-- ========== STEP 3: IMAGES & VIDEO ========== -->
+      <div class="wizard-step-panel" id="wizard-step-3" style="display:none;">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <h3>Select Your Media</h3>
+        </div>
+        <p class="wizard-subtitle">Choose which images and videos to include in your product listing.</p>
+
+        <div class="wizard-image-grid" id="wizard-image-grid"></div>
+
+        <div class="wizard-image-counter" id="wizard-image-counter"></div>
+
+        <div class="wizard-info-banner" id="wizard-video-info-banner" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#60a5fa" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Selected videos will be embedded at the top of your product description.</span>
+        </div>
+
+        <div class="wizard-info-banner">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#60a5fa" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Images attached to product variants will still be imported even if excluded here, as they are required for variant display.</span>
+        </div>
+      </div>
+
+      <!-- ========== STEP 4: PRICING ========== -->
+      <div class="wizard-step-panel" id="wizard-step-4" style="display:none;">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          <h3>Set Your Pricing</h3>
+        </div>
+
+        <!-- Pricing Controls -->
+        <div class="wizard-pricing-controls">
+          <div class="wizard-row" style="align-items: flex-end;">
+            <div class="wizard-row-item" style="flex:0 0 auto; min-width: 120px;">
+              <label class="wizard-field-label-sm">Price Multiplier</label>
+              <div class="wizard-multiplier-wrap">
+                <input type="number" class="wizard-input wizard-multiplier-input" id="wizard-pricing-multiplier" value="2" min="1.1" max="10" step="0.1">
+                <span class="wizard-multiplier-symbol">&times;</span>
+              </div>
+            </div>
+            <div class="wizard-row-item">
+              <label class="wizard-field-label-sm">Quick Presets</label>
+              <div class="wizard-pricing-presets" id="wizard-pricing-presets">
+                <button type="button" class="wizard-preset-btn" data-mult="1.5">1.5&times;</button>
+                <button type="button" class="wizard-preset-btn active" data-mult="2">2&times;</button>
+                <button type="button" class="wizard-preset-btn" data-mult="2.5">2.5&times;</button>
+                <button type="button" class="wizard-preset-btn" data-mult="3">3&times;</button>
+              </div>
+            </div>
+          </div>
+          <div class="wizard-pricing-options">
+            <label class="wizard-checkbox-label" style="margin-top:8px;">
+              <input type="checkbox" id="wizard-pricing-round99" checked>
+              <span>Round to .99</span>
+            </label>
+            <label class="wizard-checkbox-label" style="margin-top:8px;">
+              <input type="checkbox" id="wizard-pricing-compare">
+              <span>Add compare-at price</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="wizard-divider"></div>
+
+        <label class="wizard-field-label">Price Preview</label>
+        <div class="wizard-pricing-table-wrap">
+          <table class="wizard-pricing-table" id="wizard-pricing-table">
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Cost</th>
+                <th>Your Price</th>
+                <th class="wizard-compare-col" style="display:none;">Compare At</th>
+                <th>Margin</th>
+              </tr>
+            </thead>
+            <tbody id="wizard-pricing-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="wizard-tip" style="margin-top: 8px;">Aim for 50-70% margins. Prices ending in .99 increase perceived value.</p>
+      </div>
+
+      <!-- ========== STEP 5: SEO ========== -->
+      <div class="wizard-step-panel" id="wizard-step-5" style="display:none;">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h3>Optimize for Search</h3>
+        </div>
+
+        <div class="wizard-seo-row">
+          <div class="wizard-seo-col">
+            <label class="wizard-field-label">Product Tags</label>
+            <div class="wizard-tags-input" id="wizard-tags-container">
+              <div class="wizard-tags-list" id="wizard-tags-list"></div>
+              <input type="text" class="wizard-tag-input" id="wizard-tag-input" placeholder="Add a tag...">
+            </div>
+            <button class="wizard-ghost-btn wizard-ai-btn" id="wizard-seo-gen-tags">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+              Generate Tags with AI
+            </button>
+          </div>
+          <div class="wizard-seo-col">
+            <label class="wizard-field-label">Product Type</label>
+            <input type="text" class="wizard-input" id="wizard-product-type" placeholder="e.g. Wireless Headphones">
+            <button class="wizard-ghost-btn wizard-ai-btn" id="wizard-seo-gen-type">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+              Suggest Type with AI
+            </button>
+          </div>
+        </div>
+
+        <div class="wizard-divider"></div>
+
+        <label class="wizard-field-label">Meta Description</label>
+        <textarea class="wizard-textarea" id="wizard-meta-desc" placeholder="Write a compelling meta description (max 160 chars)..." maxlength="160" rows="2"></textarea>
+        <div class="wizard-char-count"><span id="wizard-meta-desc-count">0</span> / 160</div>
+        <button class="wizard-ghost-btn wizard-ai-btn" id="wizard-seo-gen-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+          Generate Meta Description with AI
+        </button>
+
+        <label class="wizard-field-label" style="margin-top: 24px;">Google Search Preview</label>
+        <div class="wizard-google-preview">
+          <div class="wizard-google-title" id="wizard-google-title"></div>
+          <div class="wizard-google-url" id="wizard-google-url"></div>
+          <div class="wizard-google-desc" id="wizard-google-desc">Add a meta description to see how your product appears in search results.</div>
+        </div>
+        <div class="wizard-char-counters">
+          <span id="wizard-title-chars"></span>
+          <span id="wizard-desc-chars"></span>
+        </div>
+
+        <div class="wizard-ai-loading" id="wizard-seo-loading" style="display:none;">
+          <div class="wizard-spinner"></div>
+          <span>Generating...</span>
+        </div>
+      </div>
+
+      <!-- ========== STEP 6: IMPORT / READINESS ========== -->
+      <div class="wizard-step-panel" id="wizard-step-6" style="display:none;">
+        <div class="wizard-step-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8C42" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          <h3>Ready to Import</h3>
+        </div>
+
+        <div class="wizard-readiness-center">
+          <!-- Score Ring -->
+          <div class="wizard-score-ring">
+            <svg viewBox="0 0 120 120" class="wizard-score-svg">
+              <circle cx="60" cy="60" r="52" stroke="#3a3a52" stroke-width="8" fill="none"/>
+              <circle cx="60" cy="60" r="52" stroke="url(#wizardScoreGradient)" stroke-width="8" fill="none"
+                      stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                      id="wizard-score-arc" transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="wizardScoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF8C42"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="wizard-score-text">
+              <span class="wizard-score-number" id="wizard-score-number">0</span>
+              <span class="wizard-score-label">/100</span>
+            </div>
+          </div>
+          <p class="wizard-score-subtitle">Product Readiness Score</p>
+        </div>
+
+        <div class="wizard-warning-banner" id="wizard-low-score-warning" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l7 14H1L8 1z" stroke="#f59e0b" stroke-width="1.2"/><path d="M8 6v4M8 12v0" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Your product has a low readiness score. Consider going back to improve it.</span>
+        </div>
+
+        <div class="wizard-checklist" id="wizard-checklist">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="wizard-score-breakdown" id="wizard-score-breakdown"></div>
+      </div>
+
+    </div><!-- /wizard-body -->
+
+    <!-- Footer -->
+    <div class="wizard-footer">
+      <div class="wizard-footer-left">
+        <button class="wizard-skip-btn" id="wizard-skip-btn">Skip</button>
+        <button class="wizard-personalize-btn" id="wizard-personalize-btn" style="display:none;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Personalize
+        </button>
+      </div>
+      <div class="wizard-footer-right">
+        <button class="wizard-back-btn" id="wizard-back-btn" disabled>Back</button>
+        <button class="wizard-next-btn" id="wizard-next-btn">Next</button>
+        <button class="wizard-import-btn" id="wizard-import-btn" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          Import Product
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /importify-wizard -->
+</div><!-- /importify-wizard-overlay -->

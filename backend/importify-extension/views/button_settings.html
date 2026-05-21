@@ -1,0 +1,173 @@
+<div class="importify-button-settings-container popup_settings_board" id="importifyButtonSettingsContainer">
+    <div class="header">
+        <ul class="importify-settings-tabs">
+            <li data-target='importify-button-design-tab' class="active">Button Design</li>
+            <li data-target='importify-ai-content-tab'>AI Settings</li>
+            <li data-target='importify-csv-import-tab'>CSV Import</li>
+        </ul>
+    </div>
+
+    <div class="importify-settings-tabs-container">
+        <div class="importify-settings-tab-content importify-button-design-tab importify-settings-tab-content-active">
+            <!-- Theme Toggle -->
+            <div class="importify-theme-toggle-row">
+                <span class="importify-theme-label">Theme</span>
+                <div class="importify-theme-pill-toggle" id="importify-theme-toggle">
+                    <button class="importify-theme-pill active" data-theme="dark">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        Dark
+                    </button>
+                    <button class="importify-theme-pill" data-theme="light">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        Light
+                    </button>
+                </div>
+            </div>
+            <div class="preview-area">
+                <h3>Button Preview</h3>
+                <p>This is how the button will appear on product pages</p>
+                <button class="importify-add-button" id="importify-button-addButton">
+                    <div class="importify-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+                    <span class="importify-text">Add</span>
+                </button>
+            </div>
+
+            <div class="controls">
+                <div class="section-header">Appearance</div>
+
+                <div class="control-group">
+                    <label for="importify-button-buttonColor">Button Color:</label>
+                    <input type="color" id="importify-button-buttonColor" value="#f44336">
+                </div>
+
+                <div class="control-group">
+                    <label for="importify-button-textColor">Text Color:</label>
+                    <input type="color" id="importify-button-textColor" value="#ffffff">
+                </div>
+
+                <div class="control-group">
+                    <label for="importify-button-buttonText">Button Text:</label>
+                    <input type="text" id="importify-button-buttonText" value="Add">
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-header">Size & Position</div>
+
+                <div class="control-group">
+                    <label for="importify-button-transparency">Transparency:</label>
+                    <input type="range" id="importify-button-transparency" min="0" max="100" value="100">
+                    <span id="importify-button-transparencyValue" class="value">100%</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="importify-button-cornerRadius">Corner Radius:</label>
+                    <input type="range" id="importify-button-cornerRadius" min="0" max="20" value="4">
+                    <span id="importify-button-cornerRadiusValue" class="value">4px</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="importify-button-buttonSize">Button Size:</label>
+                    <input type="range" id="importify-button-buttonSize" min="50" max="200" value="130">
+                    <span id="importify-button-buttonSizeValue" class="value">130%</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="importify-button-buttonPosition">Position:</label>
+                    <select id="importify-button-buttonPosition">
+                        <option value="original">Original</option>
+                        <option value="top-left">Top Left</option>
+                        <option value="top-right">Top Right</option>
+                        <option value="center-left">Center Left</option>
+                        <option value="center-right">Center Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                        <option value="bottom-right">Bottom Right</option>
+                    </select>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-header">Options</div>
+
+                <div class="control-group">
+                    <label for="importify-button-showPlusIcon">Show Plus Icon:</label>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="importify-button-showPlusIcon" checked>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="importify-button-isSticky">Sticky Mode:</label>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="importify-button-isSticky">
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <button class="importify-reset-btn" id="importify-button-resetDefaults">Reset to Default</button>
+            </div>
+        </div>
+        <div class="importify-settings-tab-content importify-ai-content-tab">
+            <div class="preview-area">
+                <h3>Boost Product Content with AI ✨</h3>
+                <p>(Available on Premium & Gold plans)</p>
+                <ul>
+                    <li>Select what you want to optimize: Title, Description, Both, or just Translate.</li>
+                    <li>Choose your target language, style, and audience — then click Generate to get smart, tailored content.</li>
+                </ul>
+                <p>Powered by OpenAI — Supports all latest GPT models 🚀</p>
+            </div>
+            <!-- API Key Section -->
+            <div class="importify-settings-section">
+                <h3>OpenAI API Key:</h3>
+                <input type="password" id="translation-api-key" class="importify-api-input" placeholder="Enter your OpenAI API key here">
+
+                <div id="model-select-section" class="importify-model-select" style="margin-top: 12px; display: none;">
+                    <label for="openai-model-select" style="font-weight: 500; margin-right: 8px;">OpenAI Model:</label>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <select id="openai-model-select" class="importify-api-input" style="width: 220px;">
+                            <option value="gpt-5.2" selected>gpt-5.2 (default)</option>
+                        </select>
+                        <button id="refresh-models-btn" class="importify-gray-button" style="padding: 6px 10px; font-size: 12px; white-space: nowrap;" title="Fetch available models from OpenAI">↻ Refresh</button>
+                    </div>
+                </div>
+
+                <div class="importify-action-buttons">
+                    <button id="save-settings" class="importify-blue-button">Save API Key</button>
+                    <button id="remove-api-key" class="importify-red-button hidden">Remove API Key</button>
+                    <button id="test-api-key" class="importify-gray-button">Test API Key</button>
+                </div>
+
+                <div id="status-message" class="importify-status-message"></div>
+            </div>
+
+            <!-- How to get API Key Section -->
+            <div id="api-key-instructions" class="importify-instructions">
+                <h3>How to get an OpenAI API Key:</h3>
+                <ol>
+                    <li>Go to the <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Keys page</a>.</li>
+                    <li>Sign up for an OpenAI account or log in if you already have one.</li>
+                    <li>Click on the "+ Create new secret key" button.</li>
+                    <li>Give your key a name (e.g., "Importify Extension") and click "Create secret key".</li>
+                    <li><strong>Important:</strong> Copy the generated API key immediately and store it securely. You won't be able to see it again after closing the dialog.</li>
+                    <li>Paste the copied API key into the input field above and click "Save API Key".</li>
+                </ol>
+                <div class="importify-cost-info">
+                    Please note: Using the OpenAI API may incur costs based on your usage. It's recommended to set up billing and usage limits in your OpenAI account settings.
+                </div>
+            </div>
+        </div>
+        <div class="importify-settings-tab-content importify-csv-import-tab">
+            <div class="preview-area">
+                <h3>CSV Product Import</h3>
+                <p>Bulk import products from any CSV file. Supports exports from Shopify, AutoDS, DSers, CJDropshipping, Zendrop, and more.</p>
+            </div>
+            <div style="padding: 0 16px 16px;">
+                <button class="importify-blue-button" id="importify-open-csv-import" style="width: 100%; padding: 10px; font-size: 14px; display: flex; justify-content: center; align-items: center;">Open CSV Import</button>
+            </div>
+        </div>
+    </div>
+</div>

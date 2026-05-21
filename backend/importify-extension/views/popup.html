@@ -1,0 +1,428 @@
+<html data-importify-theme="dark">
+<head>
+<script src="../libs/js/jquery.js"></script>
+<script src="../libs/js/popup.js"></script>
+<script src="../libs/js/button_settings_functions.js"></script>
+<script src="../libs/js/settings.js"></script>
+<link rel="stylesheet" href="../libs/css/popup.css">
+<link rel="stylesheet" href="../libs/css/new_gui.css">
+<meta charset="UTF-8">
+<style>
+    html { height: auto; min-height: 200px; overflow: hidden; opacity: 0; display: none; }
+</style>
+</head>
+<body>
+
+<div class="importify-menu-wrapper" style="display: none">
+    <div id="importify-app-container">
+        <div id="importify-container">
+            <div id="importify-header">
+                <div id="logo">
+                    <div class="importify-logo-wrapper">
+                        <img class="importify-logo-icon" src="/icons/imlogo.png" alt="importify icon">
+                        <span class="importify-logo-text">Importify</span>
+                    </div>
+                    <img src="/icons/icon-close.svg" alt="Close" id="close-menu">
+
+                    <div class="clearboth"></div>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <div>
+                        <div class="importify-main">
+                            <div id="importify-tabmenu" class="">
+                                <div class="selector"></div>
+                                <div class="tab active" title="Home">
+                                    <span>Home</span>
+                                </div>
+                                <div class="tab" title="Instructions">
+                                    <span>Start here</span>
+                                </div>
+                                <div class="tab" title="Importbutton">
+                                    <span>Settings</span>
+                                </div>
+                                <div class="tab" title="Support">
+                                    <span>Help Center</span>
+                                </div>
+
+                            </div>
+                            <div class="textcontainer centeralign home-content">
+                                <div class="importify-info-icon">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#iconGrad)" stroke-width="1.5"><defs><linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF8C42"/><stop offset="100%" stop-color="#F44336"/></linearGradient></defs><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                </div>
+                                <p class="title">This website is not supported</p>
+                                <p class="subtitle">You can use the extension when you browse product pages on one of our supported websites.</p>
+                                <button class="greenButton open_support" style="white-space: nowrap;">Supported Websites</button>
+                            </div>
+                            <div class="textcontainer centeralign instruction-content" style="display: none">
+                                <p class="title">Welcome to Importify 🎉</p>
+                                <p>This quick guide will help you get started with importing products to your store.</p>
+                                
+                                <a href="https://www.youtube.com/watch?v=p7WNknGSIfY" target="_blank" class="video-thumbnail-link" title="Watch video on YouTube">
+                                    <div class="video-thumbnail-wrapper">
+                                        <img src="https://img.youtube.com/vi/p7WNknGSIfY/hqdefault.jpg" alt="How to use Importify" class="video-thumbnail-img">
+                                        <div class="video-play-overlay">
+                                            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                                                <circle cx="28" cy="28" r="27" fill="rgba(0,0,0,0.6)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                                <path d="M22 18L38 28L22 38V18Z" fill="#ffffff"/>
+                                            </svg>
+                                        </div>
+                                        <span class="video-watch-label">▶ Watch on YouTube</span>
+                                    </div>
+                                </a>
+                                
+                                <p class="title step-title">How to Use Importify</p>
+                                <p>Follow these simple steps:</p>
+                                <ul class="instructions">
+                                    <li><span>Step 1:</span>
+                                        Visit one of our <a target="_blank" href="https://importify.com/suppliers">supported websites</a> and navigate to the product page.
+                                    </li>
+                                    <li><span>Step 2:</span>
+                                        Click the "Add" button on the <a target="_blank" href="https://media.publit.io/file/add-button2.png">top left of your screen.</a>
+                                    </li>
+                                    <li><span>Step 3:</span>
+                                        Click <a href="https://media.publit.io/file/add-to-store.png" target="_blank">"Add to your store"</a> to start the import process.
+                                    </li>
+                                </ul>
+                                
+                                <div class="faq-section">
+                                    <p class="faq-title">Troubleshooting</p>
+                                    
+                                    <div class="faq-item">
+                                        <div class="faq-question">
+                                            <span>I am not able to import, what should I do next?</span>
+                                            <span class="faq-toggle">+</span>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <ol class="faq-steps">
+                                                <li><strong>Ensure you're using a desktop computer</strong>
+                                                    <ul>
+                                                        <li>Chrome extensions are not compatible with mobile devices</li>
+                                                    </ul>
+                                                </li>
+                                                <li><strong>Check if you're on a supported marketplace</strong>
+                                                    <ul>
+                                                        <li>Verify the website is on our <a href="https://importify.com/suppliers" target="_blank">list of supported marketplaces</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><strong>Check your extension is properly installed</strong>
+                                                    <ul>
+                                                        <li>Confirm the Importify icon appears in your browser toolbar</li>
+                                                    </ul>
+                                                </li>
+                                                <li><strong>Clear browser data and restart</strong>
+                                                    <ul>
+                                                        <li>In Chrome, visit <strong>"chrome://settings/privacy"</strong></li>
+                                                        <li>Select <strong>"Delete browsing data"</strong></li>
+                                                        <li>Choose <strong>"All time"</strong> and clear cookies and cache</li>
+                                                    </ul>
+                                                </li>
+                                                <li><strong>Verify your subscription status</strong>
+                                                    <ul>
+                                                        <li>Check that your subscription is active in Settings</li>
+                                                    </ul>
+                                                </li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="faq-item">
+                                        <div class="faq-question">
+                                            <span>Can't see the "Add" button?</span>
+                                            <span class="faq-toggle">+</span>
+                                        </div>
+                                        <div class="faq-answer">
+                                            <ul class="faq-steps no-numbers">
+                                                <li>Refresh the page and wait for it to fully load</li>
+                                                <li>Check if the extension is enabled in your browser settings</li>
+                                                <li>Disable other extensions that might conflict</li>
+                                                <li>Reinstall the Importify Chrome extension:
+                                                    <ul>
+                                                        <li>Visit the <a href="https://chromewebstore.google.com/detail/importify-product-importe/mcldgfkcaapkhccpbhjjchamjfbpbgcp/reviews" target="_blank">Chrome Web Store</a></li>
+                                                        <li>Click <strong>"Remove from Chrome"</strong></li>
+                                                        <li>Refresh the page</li>
+                                                        <li>Click <strong>"Add to Chrome"</strong> to reinstall</li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="textcontainer centeralign support-content" style="display: none">
+                                <p class="title centeralign">Need Help?</p>
+                                <p class="supportText">If you need help to get started, or have trouble using our app, check our help center or contact us for support.</p>
+                                <div style="display: flex;margin-right: 10px;">
+                                    <button class="greenButton contactUsButton-importify" style="margin-right: 10px;white-space: nowrap">Contact us</button>
+                                    <button class="greenButton helpCenterButton-importify" style="white-space: nowrap">Help center</button>
+                                </div>
+                            </div>
+                            <div class="textcontainer centeralign importbutton-content" style="display: none">
+                                <div class="importify-button-settings-container popup_settings_board" id="importifyButtonSettingsContainer">
+                                    <div class="header">
+                                        <ul class="importify-settings-tabs">
+                                            <li data-target='importify-button-design-tab' class="active">Button Design</li>
+                                            <li data-target='importify-ai-content-tab'>AI Settings</li>
+                                            <li data-target='importify-csv-import-tab'>CSV Import</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="importify-settings-tabs-container">
+                                        <div class="importify-settings-tab-content importify-button-design-tab importify-settings-tab-content-active">
+                                            <!-- Theme Toggle -->
+                                            <div class="importify-theme-toggle-row">
+                                                <span class="importify-theme-label">Theme</span>
+                                                <div class="importify-theme-pill-toggle" id="importify-theme-toggle">
+                                                    <button class="importify-theme-pill active" data-theme="dark">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                                                        Dark
+                                                    </button>
+                                                    <button class="importify-theme-pill" data-theme="light">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                                                        Light
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="preview-area">
+                                                <h3>Button Preview</h3>
+                                                <p>This is how the button will appear on product pages</p>
+                                                <button class="importify-add-button" id="importify-button-addButton">
+                                                    <div class="importify-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                        </svg>
+                                                    </div>
+                                                    <span class="importify-text">Add</span>
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="controls">
+                                                <div class="section-header">Appearance</div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-buttonColor">Button Color:</label>
+                                                    <input type="color" id="importify-button-buttonColor" value="#f44336">
+                                                </div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-textColor">Text Color:</label>
+                                                    <input type="color" id="importify-button-textColor" value="#ffffff">
+                                                </div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-buttonText">Button Text:</label>
+                                                    <input type="text" id="importify-button-buttonText" value="Add">
+                                                </div>
+                                                
+                                                <div class="divider"></div>
+                                                <div class="section-header">Size & Position</div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-transparency">Transparency:</label>
+                                                    <input type="range" id="importify-button-transparency" min="0" max="100" value="100">
+                                                    <span id="importify-button-transparencyValue" class="value">100%</span>
+                                                </div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-cornerRadius">Corner Radius:</label>
+                                                    <input type="range" id="importify-button-cornerRadius" min="0" max="20" value="4">
+                                                    <span id="importify-button-cornerRadiusValue" class="value">4px</span>
+                                                </div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-buttonSize">Button Size:</label>
+                                                    <input type="range" id="importify-button-buttonSize" min="50" max="200" value="130">
+                                                    <span id="importify-button-buttonSizeValue" class="value">130%</span>
+                                                </div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-buttonPosition">Position:</label>
+                                                    <select id="importify-button-buttonPosition">
+                                                        <option value="original">Original</option>
+                                                        <option value="top-left">Top Left</option>
+                                                        <option value="top-right">Top Right</option>
+                                                        <option value="center-left">Center Left</option>
+                                                        <option value="center-right">Center Right</option>
+                                                        <option value="bottom-left">Bottom Left</option>
+                                                        <option value="bottom-right">Bottom Right</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                
+                                                
+                                                <div class="divider"></div>
+                                                <div class="section-header">Options</div>
+                                                
+                                                <div class="control-group">
+                                                    <label for="importify-button-showPlusIcon">Show Plus Icon:</label>
+                                                    <div class="checkbox-wrapper">
+                                                        <input type="checkbox" id="importify-button-showPlusIcon" checked>
+                                                    </div>
+                                                </div>
+                                                <div class="control-group">
+                                                    <label for="importify-button-isSticky">Sticky Mode:</label>
+                                                    <div class="checkbox-wrapper">
+                                                        <input type="checkbox" id="importify-button-isSticky">
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="divider"></div>
+                                                
+                                                <button class="importify-reset-btn" id="importify-button-resetDefaults">Reset to Default</button>
+                                            </div>
+                                        </div>
+                                        <div class="importify-settings-tab-content importify-ai-content-tab">
+                                            <div class="preview-area">
+                                                <h3>Boost Product Content with AI ✨</h3>
+                                                <p>(Available on Premium & Gold plans)</p>
+                                                <ul>
+                                                    <li>Select what you want to optimize: Title, Description, Both, or just Translate.</li>
+                                                    <li>Choose your target language, style, and audience — then click Generate to get smart, tailored content.</li>
+                                                </ul>
+                                                <p>Powered by OpenAI — Supports all latest GPT models 🚀</p>
+                                            </div>
+                                            <!-- API Key Section -->
+                                            <div class="importify-settings-section">
+                                                <h3>OpenAI API Key:</h3>
+                                                <input type="password" id="translation-api-key" class="importify-api-input" placeholder="Enter your OpenAI API key here">
+
+                                                <div id="model-select-section" class="importify-model-select" style="margin-top: 12px; display: none;">
+                                                    <label for="openai-model-select" style="font-weight: 500; margin-right: 8px;">OpenAI Model:</label>
+                                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                                        <select id="openai-model-select" class="importify-api-input" style="width: 220px;">
+                                                            <option value="gpt-5.2" selected>gpt-5.2 (default)</option>
+                                                        </select>
+                                                        <button id="refresh-models-btn" class="importify-gray-button" style="padding: 6px 10px; font-size: 12px; white-space: nowrap;" title="Fetch available models from OpenAI">↻ Refresh</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="importify-action-buttons">
+                                                    <button id="save-settings" class="importify-blue-button">Save API Key</button>
+                                                    <button id="remove-api-key" class="importify-red-button hidden">Remove API Key</button>
+                                                    <button id="test-api-key" class="importify-gray-button">Test API Key</button>
+                                                </div>
+
+                                                <div id="status-message" class="importify-status-message"></div>
+                                            </div>
+
+                                            <!-- How to get API Key Section (will be hidden when key exists) -->
+                                            <div id="api-key-instructions" class="importify-instructions">
+                                                <h3>How to get an OpenAI API Key:</h3>
+                                                <ol>
+                                                    <li>Go to the <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Keys page</a>.</li>
+                                                    <li>Sign up for an OpenAI account or log in if you already have one.</li>
+                                                    <li>Click on the "+ Create new secret key" button.</li>
+                                                    <li>Give your key a name (e.g., "Importify Extension") and click "Create secret key".</li>
+                                                    <li><strong>Important:</strong> Copy the generated API key immediately and store it securely. You won't be able to see it again after closing the dialog.</li>
+                                                    <li>Paste the copied API key into the input field above and click "Save API Key".</li>
+                                                </ol>
+                                                <div class="importify-cost-info">
+                                                    Please note: Using the OpenAI API may incur costs based on your usage. It's recommended to set up billing and usage limits in your OpenAI account settings.
+                                                </div>
+                                            </div>
+
+                                            <!-- Moved Prompt Customization Section (will be shown when key exists) -->
+                                            <!--
+                                            <div id="prompt-customization-section" class="importify-settings-section hidden">
+                                                <hr class="divider">
+                                                <h3>Customize AI Prompts</h3>
+                                                <p>Modify the prompts used for translation and content improvement. Use placeholders like `{text}`, `{targetLang}`, `{optionName}` where applicable.</p>
+
+                                                <div class="prompt-section hidden" data-prompt-key="translateSystem">
+                                                    <h4>Translation System Prompt</h4>
+                                                    <textarea id="prompt-translate-system" class="prompt-textarea" rows="6"></textarea>
+                                                    <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="prompt-section" data-prompt-key="translateUser">
+                                                    <h4>Translate Prompt Template</h4>
+                                                    <textarea id="prompt-translate-user" class="prompt-textarea" rows="10"></textarea>
+                                                     <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="prompt-section hidden" data-prompt-key="improveTitleSystem">
+                                                    <h4>Improve Title System Prompt</h4>
+                                                    <textarea id="prompt-improve-title-system" class="prompt-textarea" rows="6"></textarea>
+                                                     <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="prompt-section" data-prompt-key="improveTitleUser">
+                                                    <h4>Improve Title Prompt Template</h4>
+                                                    <textarea id="prompt-improve-title-user" class="prompt-textarea" rows="10"></textarea>
+                                                     <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="prompt-section hidden" data-prompt-key="improveDescSystem">
+                                                    <h4>Improve Description System Prompt</h4>
+                                                    <textarea id="prompt-improve-desc-system" class="prompt-textarea" rows="6"></textarea>
+                                                     <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="prompt-section" data-prompt-key="improveDescUser">
+                                                    <h4>Improve Description Prompt Template</h4>
+                                                    <textarea id="prompt-improve-desc-user" class="prompt-textarea" rows="14"></textarea>
+                                                     <div class="inline-prompt-buttons hidden">
+                                                        <button class="inline-save-btn importify-blue-button">Save</button>
+                                                        <button class="inline-restore-btn importify-gray-button">Restore</button>
+                                                    </div>
+                                                </div>
+
+                                                <div id="prompt-status-message" class="importify-status-message"></div>
+                                            </div>
+                                            -->
+                                        </div>
+                                        <div class="importify-settings-tab-content importify-csv-import-tab">
+                                            <div class="preview-area">
+                                                <h3>CSV Product Import</h3>
+                                                <p>Bulk import products from any CSV file. Supports exports from Shopify, AutoDS, DSers, CJDropshipping, Zendrop, and more.</p>
+                                            </div>
+                                            <div style="padding: 0 16px 16px;">
+                                                <button class="importify-blue-button" id="importify-open-csv-import" style="width: 100%; padding: 10px; font-size: 14px;">Open CSV Import</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="textcontainer centeralign about-us-content" style="min-width: 275px;display: none">
+                                <p class="title aboutus">Importify Chrome Extension</p>
+                                <p>Importify was created for Dropshippers to easily import products into your eCommerce store and fulfill orders with only a few clicks.</p>
+                                <ul class="aboutus">
+                                    <li>Import products (Us suppliers/Chinese suppliers) to your online stores</li>
+                                    <li>Product Customization - Easily modify the title, description, images, variants & prices</li>
+                                    <li>Semi-automatic order fulfillment</li>
+                                    <li>Price markup system</li>
+                                    <li>Easy supplier change</li>
+                                    <li>Supported on Shopify, Wix, WooCommerce & Jumpseller</li>
+                                    <li>24/7 Customer Support</li>
+                                </ul>
+                                <button class="greenButton visit" style="white-space: nowrap">Visit Importify</button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,2148 @@
+<div id="importifyContainer">
+    <div id="shadow">
+
+        <!-- The Modal -->
+        <div id="select-img" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                </div>
+                <!--<div class="modal-footer">
+                </div>-->
+            </div>
+        </div>
+
+
+         <!-- Select Main Image Modal -->
+        <div id="select-main-img" class="modal" style="display: none; justify-content: center; align-items: center; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 2147483647;">
+            <div class="select-main-img-dialog">
+                <!-- Header with gradient -->
+                <div class="select-main-img-header">
+                    <h2>Select Main Product Image</h2>
+                    <span class="select-main-img-close">&times;</span>
+                </div>
+                <!-- Body with image grid -->
+                <div class="modal-body select-main-img-body">
+                    <!-- Images will be loaded here by JS -->
+                </div>
+                <!-- Footer -->
+                <div class="select-main-img-footer">
+                    <p class="select-main-img-hint">Choose the image that best represents your product</p>
+                    <div class="select-main-img-actions">
+                        <button class="select-main-img-cancel select-main-img-close">Cancel</button>
+                        <button class="select-main-img-confirm">Set Primary Image</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Select Main Image Modal -->
+
+        <div id="price_not_parsed" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    Price Issue
+                    <span class="select-price-not-parsed-close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <p>We couldn't get the price from this product, please change the "product cost" manually</p>
+                    <p style="text-align:center;"><button type="button" class="btn price_not_parsed_close">Ok I Understand!</button></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="price_edit_modal" class="modal">
+            <div class="modal-content" style="max-width: 380px;">
+                <div class="modal-body" style="padding: 28px 32px;">
+                    <p style="font-size: 14px; margin: 0 0 12px 0; color: #e0e0e0; line-height: 1.5;">You are about to edit the cost price. Use this option only when the price is incorrect.</p>
+                    <p style="margin: 0 0 24px 0; color: #9ca3af; font-size: 13px;">Note: This will affect variant prices accordingly.</p>
+                    <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 20px;">
+                        <button type="button" class="btn price_edit_ok_button" style="background: linear-gradient(135deg, #FF8C42, #F44336); color: #fff; border: none; padding: 10px 28px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">Edit</button>
+                        <button type="button" class="btn price_edit_close_button" style="background: transparent; color: #e0e0e0; border: 1px solid rgba(255,255,255,0.15); padding: 10px 28px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">Close</button>
+                    </div>
+                    <p style="text-align:center; margin: 0; color: #9ca3af; font-size: 13px;">
+                        <input type="checkbox" checked id="remind_cost_checkbox" style="accent-color: #FF8C42; margin-right: 6px;">Remind me again
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Result Confirmation Modal -->
+        <div id="ai-result-confirm-modal" class="modal">
+            <div class="ai-preview-dialog">
+                <div class="ai-preview-header">
+                    <div class="ai-preview-header-left">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42" opacity="0.9"/>
+                            <path d="M12 2L13.09 5.26L16 6.27L13.55 8.97L14.18 12L12 10.9L9.82 12L10.45 8.97L8 6.27L10.91 5.26L12 2Z" fill="#FFB07A"/>
+                        </svg>
+                        <h3>Preview Result</h3>
+                        <div id="ai-streaming-indicator" style="display: none;">
+                            <span class="ai-streaming-text">Generating title</span>
+                            <span class="ai-streaming-dots"><span>.</span><span>.</span><span>.</span></span>
+                        </div>
+                    </div>
+                    <div class="ai-preview-header-right">
+                        <button id="ai-stream-stop-btn" style="display: none;">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" fill="currentColor"/></svg>
+                            Stop
+                        </button>
+                        <button class="ai-preview-close" id="ai-confirm-cancel-x">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="ai-preview-body">
+                    <p class="ai-preview-subtitle">Review and refine the AI-generated content. Edits made here will be applied directly to your product listing.</p>
+                    <div class="ai-preview-field">
+                        <label class="ai-preview-label" for="ai-result-preview-title">Product Title</label>
+                        <input type="text" id="ai-result-preview-title" class="ai-preview-input">
+                    </div>
+                    <div class="ai-preview-field">
+                        <label class="ai-preview-label" for="ai-result-preview-desc">Product Description</label>
+                        <div id="ai-result-preview-desc" contenteditable="true" class="ai-preview-textarea"></div>
+                    </div>
+                </div>
+                <div class="ai-preview-footer">
+                    <div class="ai-preview-disclaimer">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="ai-preview-info-icon"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v4M8 5.5v0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        <p>AI-generated content may require human verification. Please ensure all product specifications are accurate before publishing.</p>
+                    </div>
+                    <div class="ai-preview-actions">
+                        <button id="ai-confirm-cancel" class="ai-preview-btn-cancel">Cancel</button>
+                        <button id="ai-confirm-replace" class="ai-preview-btn-replace">Replace Content</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End AI Result Confirmation Modal -->
+
+        <div id="components">
+            <span id="boxclose">&times;</span>
+           
+           
+            
+           
+         <div id="maindiv">
+            
+             <div id="leftPan">
+                <div  class="blkk" id="importify-get-data" style="display: none" >
+                        <div class="data-source-pills">
+                            <label class="data-source-pill" for="getdata_store">
+                                <input type="radio" name="importifyGetData" value="1" id="getdata_store">
+                                <span>From My Store</span>
+                            </label>
+                            <label class="data-source-pill data-source-active" for="getdata_supplier">
+                                <input checked type="radio" name="importifyGetData" value="0" id="getdata_supplier">
+                                <span>From Supplier</span>
+                            </label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <label class="desc-video-switch" style="margin: 0; flex-shrink: 0;">
+                                <input type="checkbox" id="keep_images">
+                                <span class="desc-video-slider"></span>
+                            </label>
+                            <span style="font-size: 13px; color: #9ca3af;">Keep old images (old variant images will get deleted)</span>
+                        </div>
+                    </div>
+                    <label class="override_label" style="position: relative;float: right;margin-top: 28px;margin-right: 40px !important; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 13px; color: #9ca3af; font-weight: 500;">Override existing product?</span>
+                        <label class="desc-video-switch" style="margin: 0;">
+                            <input type="checkbox" id="override_check">
+                            <span class="desc-video-slider"></span>
+                        </label>
+                    </label>
+                    <div class="blkk" id="override-product" style="display:none"></div>
+                
+                    
+         <!---leftPan-->     </div> 
+         
+<section class="accordion-tabs accordion-custom-tabs">
+  <div class="accordion-tabs-left">
+    <button class="accordion-tab accordion-custom-tab accordion-active" data-actab-group="0" data-actab-id="0" data-tab="product">Product</button>
+    <button class="accordion-tab accordion-custom-tab" data-actab-group="0" data-actab-id="1" id="description_tab_button">Description</button>
+    <button class="accordion-tab accordion-custom-tab" data-actab-group="0" data-actab-id="2">Variants</button>
+    <button class="accordion-tab accordion-custom-tab video-tab" style="display: none;" data-actab-group="0" data-actab-id="4">Video</button>
+    <button class="accordion-tab accordion-custom-tab" data-actab-group="0" data-actab-id="3">Images</button>
+    <button class="accordion-tab accordion-custom-tab" data-actab-group="0" data-actab-id="5">Settings</button>
+  </div>
+  <div class="accordion-tabs-right">
+    <button id="importify-wizard-launch-btn" style="display:none; align-items: center; gap: 6px; background: transparent; border: 1px solid rgba(0,242,255,0.5); color: #00f2ff; padding: 5px 14px; border-radius: 9999px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(0,242,255,0.15);" onmouseover="this.style.boxShadow='0 0 20px rgba(0,242,255,0.3)';this.style.background='rgba(0,242,255,0.05)'" onmouseout="this.style.boxShadow='0 0 15px rgba(0,242,255,0.15)';this.style.background='transparent'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:middle; flex-shrink:0;"><path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" fill="#FF8C42"/></svg>
+      <span style="font-size:12px; letter-spacing:0.04em;"><span style="font-weight:700;">AI</span> <span style="font-weight:600;">Wizard</span></span>
+    </button>
+  </div>
+</section>   
+<section class="accordion"> 
+    <section class="accordion-content">   
+        <article class="accordion-item accordion-active" data-actab-group="0" data-actab-id="0">
+            
+      <h4 class="accordion-item__label" style="display:none;">General</h4> 
+            
+        <div class="accordion-item__container" style="display: flex; min-height: 300px; gap: 32px;">
+        
+         
+        
+         <div class="mainImg" style="position: relative;">
+            <input type="hidden" name="main_image_path" id="main_image_path" value="" />
+            <img src=""/>
+            <div id="leftButtonImportify">
+                <button class="btn1 importify-button-design" id="addBtnSec">Add to your Store</button>
+            </div>
+            <div style="flex:1;"></div>
+            <label class="override_label_tabbar" style="display: flex; align-items: center; gap: 8px;">
+              <label class="importify-switch" style="margin: 0;">
+                <input type="checkbox" id="override_check_tabbar">
+                <span class="importify-slider"></span>
+              </label>
+              <span style="font-size: 11px; color: #9ca3af; font-weight: 400;">Override existing product</span>
+            </label>
+        </div>
+        
+        <div class= "productContent">
+
+        <!-- Product Status Section - Adjusted Structure -->
+        <div class="blk status-section innerSectionPadding" style="padding-bottom: 10px !important; margin-bottom: 15px; border: 1px solid #3a3a52; border-radius: 4px;">
+            <div class="sectionTitle" style="margin-bottom: 0px; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    &nbsp;&nbsp;Product Status
+                    <p class="tooltip-gui" style="display: inline-block; margin-left: 5px; vertical-align: middle;">
+                        <img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png" style="vertical-align: middle;">
+                        <span class="tooltip-text" style="top: 100%; left: 50%; transform: translateX(-50%); width: 250px; margin-top: 5px;">
+                            Control whether the product is live or in draft mode.
+                        </span>
+                    </p>
+                </div>
+                <div class="active-product-toggle" style="margin-left: auto;">
+                  <span class="active selected status-pill" data-value="true">Active</span>
+                  <span class="inactive status-pill" data-value="false">Draft</span>
+                </div>
+            </div>
+             <select id="publishedChkBox" style="display: none;">
+                <option value="true">Active</option>
+                <option value="false">Draft</option>
+            </select>
+        </div>
+        <!-- END Product Status Section -->
+
+        <!-- AI Tools Section - MOVED TO DESCRIPTION TAB -->
+        <!-- End of AI Tools Section (moved to Description tab) -->
+
+        <!-- Product Details Section -->
+        <div class="right-section-collapse">
+          <div class="blk title innerSectionPadding" style="padding-bottom: 10px !important;">
+              <div class="sectionTitle translateTitle">&nbsp;&nbsp;Product Details</div> 
+              <div class="collapse-content">
+                <div class="nameAll" style="margin-bottom: 15px;">
+                    <div class="lbl" id="nameLabel" style="margin-bottom: 5px;">Title <span class="show_wix" style="display: none;">(Max length 80 characters)</span>:
+                        <p class="tooltip-gui" style="margin-bottom: 0;"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                            <span class="tooltip-text">Edit the product title and the product description from here.</span></p>
+                    </div>
+                    <input type="text" style="font-size: 16px; height: 26px;" class="in" id="nameAll" required>
+                    <div class="wix_title_limitation hidden_option">Title is limited to 70 characters</div>
+                </div>
+                <div class="lineTop blk" style="margin-bottom: 15px;">
+                  <div class="lbl" style="margin-bottom: 5px;">Collection
+                    <p class="tooltip-gui" style="margin-bottom: 0;"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png
+">
+                        <span class="tooltip-text">Select the collection you want this product to be added to</span>
+                    </p>
+                  </div>
+                  <select class="in" id="collect" multiple="multiple">
+                  </select>
+                </div>
+                <div class="right-section-collapse right-section-closed-collapse closed">
+                  <div class="blk sectionPadding" style="margin-bottom: 5px; margin-top: 15px !important;">
+                    <div class="sectionTitle section-title-expandable">
+                      &nbsp;Product Options
+                      <span class="icon" style="float: right;"><i class="fas fas-plus" style="font-style: normal;">+</i></span>
+                    </div>
+                    <div class="collapse-content" style="padding: 15px 20px;">
+                      <div class="row blk hide_wix" style="margin-bottom: 15px;">  
+                        <div style="width:48%; float:left;" class="hide_wix">
+                          <div class="lbl" style="margin-bottom: 5px;">Type <button type="button" id="ai-generate-type-btn" title="Generate product type with AI" style="background: none; border: none; cursor: pointer; padding: 0 0 0 4px; vertical-align: middle; font-size: 14px; line-height: 1; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">✨</button></div>
+                          <input type="text" class="in" id="typeIn">
+                        </div>
+                        <div style="width:48%; float:right;" class="hide_wix">
+                          <div class="lbl" style="margin-bottom: 5px;">Tags <button type="button" id="ai-generate-tags-btn" title="Generate tags with AI" style="background: none; border: none; cursor: pointer; padding: 0 0 0 4px; vertical-align: middle; font-size: 14px; line-height: 1; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">✨</button></div>
+                          <input type="text" class="in" id="tagIn" >
+                        </div>
+                      </div>     
+                      <div class="row blk" style="margin-bottom: 10px;"> 
+                        <div style="width:48%; float:left;" class="hide_wix">
+                          <div class="lbl" style="margin-bottom: 5px;">Vendor</div>
+                          <input type="text" class="in" id="vendorIn" >
+                        </div>
+                        <div style="width:48%; float:right;" class="wix_move_left">
+                          <div class="lbl" style="margin-bottom: 5px;">Weight</div>
+                          <input type='number' step='0.001' class="in" id="weightIn" min='0.01' required>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="clearfix"></div>
+                  </div>
+                  <div class="clearfix"></div>
+                </div>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+            <div class="clearfix"></div>
+          </div>
+          <div class="right-section-collapse">
+
+        <!-- pricing starts here -->
+            <div class="blk pricing sectionPadding" style="margin-top: 15px !important; margin-bottom: 0 !important;">
+                        <div class="sectionTitle">&nbsp;Pricing & Currency</div>
+                        <div class="collapse-content">
+                             <div style="display: flex; justify-content: space-between;padding-left:0px;">
+                                <div class="ilblk postition-relative">
+                                    <div class="lbl" id="priceLabel">Product Cost (max)
+                                        <div class="edit_cost"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="#e0e0e0" d="M7.127 22.562l-7.127 1.438 1.438-7.128 5.689 5.69zm1.414-1.414l11.228-11.225-5.69-5.692-11.227 11.227 5.689 5.69zm9.768-21.148l-2.816 2.817 5.691 5.691 2.816-2.819-5.691-5.689z"/></svg></div>
+                                    </div>
+                                    <div class="currency-input-wrapper" style="position: relative;">
+                                        <span class="currency-symbol"></span>
+                                        <input class="in input-disabled" id='costInShop' type='number' step='0.01'>
+                                        <div class="input-disabled-click"></div>
+                                    </div>
+                                    <div id="converted-cost-container" style="display: none; margin-top: 5px; font-size: 13px; border-left: 3px solid #FF8C42; padding-left: 10px; background-color: #1e1e36;">
+                                        <span style="color: #e0e0e0; font-weight: 500;" id="converted-cost-value"></span>
+                                        <div style="color: #9ca3af; font-style: italic; margin-top: 3px;">
+                                            Your product cost in <span id="source-currency-text"></span> will be converted to USD using the exchange rate you provided.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ilblk">
+                                    <div class="lbl" id="priceLabel">Price on Store
+                                        <p class="tooltip-gui"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                            <span class="tooltip-text">Product Price listed in your Store</span>
+                                        </p>
+                                    </div>
+                                    <input class="in" id='priceInputElm' type='number' step='0.01' min='1.00' required>
+                                    <div id="markup-preview-container" style="display: flex; align-items: center; margin-top: 4px; min-height: 0;">
+                                        <small id="markup-preview" style="color:#FF8C42; font-size:13px; border-left:3px solid #FF8C42; padding-left:10px; background-color:#1e1e36;"></small>
+                                        <p class="tooltip-gui markup-preview-tooltip" style="margin: 0 0 0 6px; display: none; align-items: center;">
+                                            <img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                            <span class="tooltip-text" style="left: -180px; width: 260px;">This price is calculated based on your markup rule. For example: 4.97 USD + 100% markup = 9.95 USD</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="ilblk" id="cap">
+                                    <div class="lbl" id="oldPriceLabel" style="width:200px;">Compare at price on Store
+                                        <p class="tooltip-gui"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                            <span class="tooltip-text" style="left: -180px;">The value in Compare at price must be higher than the value in "Price on Store" to show a sale price</span>
+                                        </p>
+                                    </div>
+                                    <input class="in" id='oldPriceInputElm' type='number' step='0.01' min='1.00' required="">
+                                    <div id="compareat-preview-container" style="display: flex; align-items: center; margin-top: 4px; min-height: 0;">
+                                        <small id="compareat-preview" style="color:#FF8C42; font-size:13px; border-left:3px solid #FF8C42; padding-left:10px; background-color:#1e1e36;"></small>
+                                        <p class="tooltip-gui compareat-preview-tooltip" style="margin: 0 0 0 6px; display: none; align-items: center;">
+                                            <img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                            <span class="tooltip-text" style="left: -180px; width: 260px;">This price is calculated based on your markup rule. For example: 4.97 USD + 100% markup = 9.95 USD</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Currency - inline dropdown -->
+                            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #3a3a52;">
+                              <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+                                <div style="width: 48%;">
+                                  <div class="lbl">Currency
+                                    <p class="tooltip-gui"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                      <span class="tooltip-text" style="bottom: 0px; font-size: 14px; font-weight: 600;">We assume supplier prices are in USD. Before converting, make sure the supplier page is set to USD for accurate pricing.</span>
+                                    </p>
+                                  </div>
+                                  <select class="in" id="source_currency" style="width: 100%; padding: 5px 10px;">
+                                    <option value="USD">USD ($) - US Dollar</option>
+                                    <option value="AED">AED (د.إ) - UAE Dirham</option>
+                                    <option value="ARS">ARS ($) - Argentine Peso</option>
+                                    <option value="AUD">AUD (A$) - Australian Dollar</option>
+                                    <option value="BGN">BGN (лв) - Bulgarian Lev</option>
+                                    <option value="BHD">BHD (BD) - Bahraini Dinar</option>
+                                    <option value="BRL">BRL (R$) - Brazilian Real</option>
+                                    <option value="CAD">CAD (C$) - Canadian Dollar</option>
+                                    <option value="CHF">CHF (Fr) - Swiss Franc</option>
+                                    <option value="CLP">CLP ($) - Chilean Peso</option>
+                                    <option value="CNY">CNY (¥) - Chinese Yuan</option>
+                                    <option value="COP">COP ($) - Colombian Peso</option>
+                                    <option value="CZK">CZK (Kč) - Czech Koruna</option>
+                                    <option value="DKK">DKK (kr) - Danish Krone</option>
+                                    <option value="EGP">EGP (E£) - Egyptian Pound</option>
+                                    <option value="EUR">EUR (€) - Euro</option>
+                                    <option value="GBP">GBP (£) - British Pound</option>
+                                    <option value="HKD">HKD (HK$) - Hong Kong Dollar</option>
+                                    <option value="HUF">HUF (Ft) - Hungarian Forint</option>
+                                    <option value="IDR">IDR (Rp) - Indonesian Rupiah</option>
+                                    <option value="ILS">ILS (₪) - Israeli Shekel</option>
+                                    <option value="INR">INR (₹) - Indian Rupee</option>
+                                    <option value="ISK">ISK (kr) - Icelandic Krona</option>
+                                    <option value="JOD">JOD (JD) - Jordanian Dinar</option>
+                                    <option value="JPY">JPY (¥) - Japanese Yen</option>
+                                    <option value="KRW">KRW (₩) - South Korean Won</option>
+                                    <option value="KWD">KWD (KD) - Kuwaiti Dinar</option>
+                                    <option value="LBP">LBP (L£) - Lebanese Pound</option>
+                                    <option value="MAD">MAD (MAD) - Moroccan Dirham</option>
+                                    <option value="MXN">MXN (MX$) - Mexican Peso</option>
+                                    <option value="MYR">MYR (RM) - Malaysian Ringgit</option>
+                                    <option value="NOK">NOK (kr) - Norwegian Krone</option>
+                                    <option value="NZD">NZD (NZ$) - New Zealand Dollar</option>
+                                    <option value="PEN">PEN (S/.) - Peruvian Sol</option>
+                                    <option value="PHP">PHP (₱) - Philippine Peso</option>
+                                    <option value="PKR">PKR (₨) - Pakistani Rupee</option>
+                                    <option value="PLN">PLN (zł) - Polish Zloty</option>
+                                    <option value="QAR">QAR (QR) - Qatari Riyal</option>
+                                    <option value="RON">RON (lei) - Romanian Leu</option>
+                                    <option value="SAR">SAR (SR) - Saudi Riyal</option>
+                                    <option value="SEK">SEK (kr) - Swedish Krona</option>
+                                    <option value="SGD">SGD (S$) - Singapore Dollar</option>
+                                    <option value="THB">THB (฿) - Thai Baht</option>
+                                    <option value="TRY">TRY (₺) - Turkish Lira</option>
+                                    <option value="TWD">TWD (NT$) - Taiwan Dollar</option>
+                                    <option value="VND">VND (₫) - Vietnamese Dong</option>
+                                    <option value="ZAR">ZAR (R) - South African Rand</option>
+                                  </select>
+                                </div>
+                                <div style="width: 48%; display: none;" id="exchange_rate_container">
+                                  <div class="lbl">Exchange Rate</div>
+                                  <div style="display: flex; align-items: center;">
+                                    <input class="in" id="exchange_rate" type="number" step="0.0001" style="width: 140px;" readonly>
+                                  </div>
+                                  <div style="margin-top: 6px; font-size: 11px; color: #9ca3af; font-style: italic;">Auto-updated daily <p class="tooltip-gui" style="margin: 0; display: inline-block;"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png"><span class="tooltip-text" style="left: -180px; width: 240px;">Exchange rates are auto-updated daily. Always verify the converted price before importing.</span></p></div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- Hidden checkbox for backward compatibility with change-price.js / functions.js -->
+                            <input type="checkbox" id="currency_conversion_toggle" style="display: none;">
+                            <!-- End Currency -->
+                            <!-- Pricing Rules collapsible section -->
+                            <div class="right-section-collapse right-section-closed-collapse closed">
+                              <div class="blk pricing sectionPadding" style="margin-bottom: 5px; margin-top: 15px !important;">
+                                <div class="sectionTitle section-title-expandable">&nbsp;Pricing Rules <span style="font-size: 12px">(optional)</span>
+                                  <p class="tooltip-gui"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                                    <span class="tooltip-text" style="bottom: 0px;font-size: 18px;font-weight: 600; white-space: pre-line; text-align: left; direction: ltr; padding: 16px 18px; min-width: 340px; max-width: 420px;">
+                                      Select how to calculate your store price:
+
+                                      • Multiplier – multiplies cost by a percentage (e.g. 150% = ×1.5)
+                                      • Fixed % – adds a percentage to the cost (e.g. 100% = +100%)
+                                      • Fixed amount – adds a flat value (e.g. 3 = +$3)
+                                    </span>
+                                  </p>
+                                  <span class="icon"><i class="fas fas-plus" style="font-style: normal;">+</i></span>
+                                </div>
+                                <div class="collapse-content">
+                                  <div class="pricing-rules-content">
+                                    <!-- Store Price Markup Row -->
+                                    <div class="pricing-rule-row">
+                                      <div class="pricing-rule-label">Store Price Markup</div>
+                                      <div class="pricing-rule-controls">
+                                        <select id="markupType_price" class="pricing-rule-type">
+                                          <option value="1" id="multiplier_select">Multiplier</option>
+                                          <option value="2" id="fixed_select">Fixed Percentage</option>
+                                          <option value="3" id="amount_select">Fixed Amount</option>
+                                        </select>
+                                        <div class="pricing-rule-input-wrap">
+                                          <input type="number" id="markup_price_input" class="pricing-rule-input" placeholder="150">
+                                          <span class="pricing-rule-suffix">%</span>
+                                        </div>
+                                      </div>
+                                      <div class="pricing-rule-preview" id="price-formula-preview"></div>
+                                    </div>
+
+                                    <div class="pricing-rule-divider"></div>
+
+                                    <!-- Compare at Price Row -->
+                                    <div class="pricing-rule-row" id="compare-price-rule-row">
+                                      <div class="pricing-rule-label">
+                                        Compare at Price
+                                        <label class="pricing-rule-toggle">
+                                          <input type="checkbox" id="compare_price_enabled" checked>
+                                          <span class="pricing-rule-toggle-slider"></span>
+                                        </label>
+                                      </div>
+                                      <div class="pricing-rule-controls" id="compare-price-controls">
+                                        <select id="markupType_cp" class="pricing-rule-type">
+                                          <option value="1" id="multiplier_select_cp">Multiplier</option>
+                                          <option value="2" id="fixed_select_cp">Fixed Percentage</option>
+                                          <option value="3" id="amount-markup-price">Fixed Amount</option>
+                                        </select>
+                                        <div class="pricing-rule-input-wrap">
+                                          <input type="number" id="markup_cp_input" class="pricing-rule-input" placeholder="200">
+                                          <span class="pricing-rule-suffix">%</span>
+                                        </div>
+                                      </div>
+                                      <div class="pricing-rule-preview" id="cp-formula-preview"></div>
+                                    </div>
+
+                                    <div class="pricing-rule-divider"></div>
+
+                                    <!-- Cents Adjustment Row -->
+                                    <div class="pricing-rule-row pricing-rule-row-compact">
+                                      <div class="pricing-rule-label">Cents Adjustment</div>
+                                      <div class="pricing-rule-controls">
+                                        <select id="price-cent" class="pricing-rule-type" style="min-width: 100px;">
+                                          <option value="off" id="off">Off</option>
+                                        </select>
+                                      </div>
+                                    </div>
+
+                                    <!-- Hidden backward-compat inputs (read by importifyChangePrice / importifyChangeCompareAtPrice in functions.js) -->
+                                    <input type="hidden" class="price-percentage">
+                                    <input type="hidden" class="fixed_price">
+                                    <input type="hidden" class="amountMarkupPrice">
+                                    <input type="hidden" class="compare-price">
+                                    <input type="hidden" class="fixed_cp">
+                                    <input type="hidden" class="amountMarkupCp">
+                                    <input type="hidden" id="starting_val" value="">
+                                    <input type="hidden" id="starting_val_cp" value="">
+                                    <input type="hidden" id="starting_ending" value="">
+                                  </div>
+                                </div>
+                            <div class="clearfix"></div>
+                          </div>
+                          <div class="clearfix"></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!-- End Pricing Rules collapsible -->
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+      </article>      
+      <article class="accordion-item description_accordion_item" data-actab-group="0" data-actab-id="1">
+        <h4 class="accordion-item__label" style="display:none;">Description</h4>
+        <div class="sectionTitle">Description</div>
+        <div class="accordion-item__container">
+
+        <!-- AI Tools Section -->
+        <div class="right-section-collapse right-section-closed-collapse closed">
+            <div class="blk ai-tools sectionPadding" style="margin-bottom: 5px; margin-top: 15px !important;">
+                <div class="sectionTitle section-title-expandable">
+                    &nbsp;<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align: middle; margin-right: 4px; margin-top: -2px; display: inline-block;"><defs><linearGradient id="importify-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF6B35"/><stop offset="50%" stop-color="#FF8C42"/><stop offset="100%" stop-color="#FFB347"/></linearGradient></defs><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5L8 2z" fill="url(#importify-sparkle-grad)"/><path d="M18 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="url(#importify-sparkle-grad)" opacity="0.8"/><path d="M15 16l.75 2.25L18 19l-2.25.75L15 22l-.75-2.25L12 19l2.25-.75L15 16z" fill="url(#importify-sparkle-grad)" opacity="0.6"/></svg>AI Product Optimizer <span style="font-size: 12px"></span>
+                    <p class="tooltip-gui" style="display: inline-block; margin-left: 5px; vertical-align: middle;">
+                        <img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png" style="vertical-align: middle;">
+                        <span class="tooltip-text" style="top: 100%; left: 50%; transform: translateX(-50%); width: 300px; margin-top: 5px;">
+                            Use AI to rewrite or translate your product title and description based on your brand tone, language, and target audience.<br><br>
+                            This feature is available for Premium & Gold plan users only.
+                        </span>
+                    </p>
+                     <span class="icon" style="float: right;"><i class="fas fas-plus" style="font-style: normal;">+</i></span>
+                </div>
+                <div class="collapse-content" style="padding: 15px 20px;">
+
+                    <!-- AI Product Optimizer Design -->
+                    <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+                        <!-- AI 3-Tab Navigation -->
+                        <div id="ai-sub-tabs" style="display: flex; gap: 28px; border-bottom: 1px solid #3a3a52; margin-bottom: 16px; align-items: center;">
+                            <button class="ai-sub-tab ai-sub-tab-active" data-ai-tab="actions" style="background: none; border: none; border-bottom: 3px solid #FF8C42; color: #ffffff; font-size: 14px; font-weight: 700; padding: 10px 4px; margin-bottom: -1px; border-radius: 3px 3px 0 0; cursor: pointer; transition: all 0.2s;">Improve / Translate</button>
+                            <button class="ai-sub-tab" data-ai-tab="faq-trust" style="background: none; border: none; border-bottom: 3px solid transparent; color: #9ca3af; font-size: 14px; font-weight: 700; padding: 10px 4px; margin-bottom: -1px; cursor: pointer; transition: all 0.2s;">FAQ & Trust</button>
+                            <button id="ai-personalize-btn" style="background: none; border: 1px solid #3a3a52; border-radius: 8px; color: #9ca3af; font-size: 13px; font-weight: 600; padding: 6px 14px; margin-left: auto; margin-bottom: 4px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='#FF8C42';this.style.color='#FF8C42';" onmouseout="this.style.borderColor='#3a3a52';this.style.color='#9ca3af';"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Personalize</button>
+                        </div>
+
+                        <!-- ========== TAB 1: Improve / Translate ========== -->
+                        <div id="ai-tab-actions" class="ai-tab-content" style="display: block; max-width: 60%;">
+
+                        <!-- What would you like to do? Section -->
+                        <div style="margin-bottom: 28px;">
+                            <label style="display: block; font-size: 15px; font-weight: 600; color: #e0e0e0; margin-bottom: 10px;">
+                                What would you like to do?
+                            </label>
+
+                            <!-- Card Selection Options -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <!-- Improve Listing Card -->
+                                <div class="ai-action-card ai-action-selected" data-action="optimize"
+                                    style="border: 2px solid #3a3a52; border-radius: 12px; background-color: #242442; padding: 14px; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: border-color 0.2s, box-shadow 0.2s;">
+
+                                    <input type="radio" name="ai_action" value="optimize" checked style="position: absolute; opacity: 0;">
+
+                                    <div style="background-color: #2a2a3e; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; flex-shrink: 0;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF6B35">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6z"/>
+                                            <path d="M10 13h4v1h-4zm0 3h4v1h-4z"/>
+                                        </svg>
+                                    </div>
+
+                                    <div style="width: 100%;">
+                                        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 700; color: #ffffff;">Improve Content</h3>
+                                        <p style="margin: 0; font-size: 12px; color: #9ca3af; line-height: 1.4;">Enhance your product details automatically using AI</p>
+                                    </div>
+
+                                    <div style="position: absolute; top: 12px; right: 12px; color: #FF8C42;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="check-icon">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Translate Content Card -->
+                                <div class="ai-action-card" data-action="translate"
+                                    style="border: 2px solid #3a3a52; border-radius: 12px; background-color: #242442; padding: 14px; cursor: pointer; position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: border-color 0.2s, box-shadow 0.2s;">
+
+                                    <input type="radio" name="ai_action" value="translate" style="position: absolute; opacity: 0;">
+
+                                    <div style="background-color: #2a2a3e; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; flex-shrink: 0;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#9ca3af">
+                                            <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+                                        </svg>
+                                    </div>
+
+                                    <div style="width: 100%;">
+                                        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 700; color: #ffffff;">Translate Content</h3>
+                                        <p style="margin: 0; font-size: 12px; color: #9ca3af; line-height: 1.4;">Convert listing text to another language seamlessly</p>
+                                    </div>
+
+                                    <div style="position: absolute; top: 12px; right: 12px; color: #FF8C42; opacity: 0;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="check-icon">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inline Translate Language (visible only when Translate is selected) -->
+                        <div id="ai-translate-language-inline" style="display: none; margin-bottom: 24px;">
+                            <label for="ai-translate-language-select" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #e0e0e0; margin-bottom: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#6b7280">
+                                    <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+                                </svg>
+                                Translate to:
+                            </label>
+                            <div style="position: relative;">
+                                <select id="ai-translate-language-select" style="width: 100%; padding: 10px 12px; border: 2px solid #3a3a52; border-radius: 8px; font-size: 14px; color: #ffffff; appearance: none; background-color: #242442; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=&quot;20&quot; height=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;%236b7280&quot;><path d=&quot;M7 10l5 5 5-5z&quot;/></svg>'); background-repeat: no-repeat; background-position: right 12px center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: border-color 0.2s, box-shadow 0.2s;">
+                                    <option value="en">English</option>
+                                    <option value="ar">Arabic</option>
+                                    <option value="bg">Bulgarian</option>
+                                    <option value="zh-CN">Chinese (Simplified)</option>
+                                    <option value="cs">Czech</option>
+                                    <option value="nl">Dutch</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="he">Hebrew</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="hu">Hungarian</option>
+                                    <option value="id">Indonesian</option>
+                                    <option value="it">Italian</option>
+                                    <option value="ja">Japanese</option>
+                                    <option value="ko">Korean</option>
+                                    <option value="pl">Polish</option>
+                                    <option value="pt">Portuguese</option>
+                                    <option value="ro">Romanian</option>
+                                    <option value="ru">Russian</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="th">Thai</option>
+                                    <option value="tr">Turkish</option>
+                                    <option value="uk">Ukrainian</option>
+                                    <option value="vi">Vietnamese</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Inline Output Language (visible only when Improve Content is selected) -->
+                        <div id="ai-improve-language-inline" style="display: block; margin-bottom: 24px;">
+                            <label for="ai-output-language" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #e0e0e0; margin-bottom: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#6b7280">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                Output Language:
+                            </label>
+                            <div style="position: relative;">
+                                <select id="ai-output-language" style="width: 100%; padding: 10px 12px; border: 2px solid #3a3a52; border-radius: 8px; font-size: 14px; color: #ffffff; appearance: none; background-color: #242442; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=&quot;20&quot; height=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;%236b7280&quot;><path d=&quot;M7 10l5 5 5-5z&quot;/></svg>'); background-repeat: no-repeat; background-position: right 12px center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: border-color 0.2s, box-shadow 0.2s;">
+                                    <option value="en">English</option>
+                                    <option value="ar">Arabic</option>
+                                    <option value="bg">Bulgarian</option>
+                                    <option value="zh-CN">Chinese (Simplified)</option>
+                                    <option value="cs">Czech</option>
+                                    <option value="nl">Dutch</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="he">Hebrew</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="hu">Hungarian</option>
+                                    <option value="id">Indonesian</option>
+                                    <option value="it">Italian</option>
+                                    <option value="ja">Japanese</option>
+                                    <option value="ko">Korean</option>
+                                    <option value="pl">Polish</option>
+                                    <option value="pt">Portuguese</option>
+                                    <option value="ro">Romanian</option>
+                                    <option value="ru">Russian</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="th">Thai</option>
+                                    <option value="tr">Turkish</option>
+                                    <option value="uk">Ukrainian</option>
+                                    <option value="vi">Vietnamese</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="ai-generate-button" class="btn mb-2 gradient-action-btn" style="width: 100%; background: linear-gradient(90deg, #FF8C42, #F44336); color: #fff; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3); transition: all 0.2s; margin-top: 20px;">
+                            <span class="button-text">Generate</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="sparkle-icon" style="margin-left: 4px;"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            <span class="gradient-action-loader" style="display: none; margin-left: 8px;"><span class="spinner"></span></span>
+                        </button>
+
+                        <!-- Powered by AI text -->
+                        <div style="text-align: center; margin-top: 8px; font-size: 12px; color: #9ca3af; font-style: italic;">
+                            Powered by AI — please review results for accuracy before publishing.
+                        </div>
+
+                        </div><!-- /ai-tab-actions -->
+
+                        <!-- Settings tab removed — replaced by Personalize popup button -->
+
+                        <!-- ========== TAB 2: FAQ & Trust ========== -->
+                        <div id="ai-tab-faq-trust" class="ai-tab-content" style="display: none;">
+
+                        <!-- FAQ Section -->
+                        <div id="faq-section-container" style="background-color: #1e1e36; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 14px;">
+                                <div style="background-color: #FF6B35; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-right: 12px; flex-shrink: 0;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-14h2v6h-2zm0 8h2v2h-2z"/>
+                                    </svg>
+                                </div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: #ffffff;">FAQ Section</h3>
+                            </div>
+
+                            <div style="margin-bottom: 14px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <div class="custom-checkbox" style="width: 20px; height: 20px; position: relative; margin-right: 10px;">
+                                        <input type="checkbox" id="ai-generate-faq" style="position: absolute; opacity: 0; width: 0; height: 0;" data-color="#FF6B35">
+                                        <div class="checkbox-display" style="width: 20px; height: 20px; border: 2px solid #3a3a52; border-radius: 4px; background-color: #242442; transition: all 0.2s; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                                            <span class="checkmark" style="color: white; font-size: 14px; opacity: 0; transition: opacity 0.1s;">&#10003;</span>
+                                        </div>
+                                    </div>
+                                    <span style="font-size: 15px; color: #ffffff;">Add FAQ section to answer common product questions</span>
+                                </label>
+                            </div>
+
+                            <!-- FAQ Settings (Initially Hidden) -->
+                            <div id="faq-settings" style="display: none; margin-top: 12px;">
+                                <div style="margin-bottom: 16px;">
+                                    <label for="faq-num-questions" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">Number of Questions</label>
+                                    <select id="faq-num-questions" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; background-color: #242442; font-size: 14px; color: #e0e0e0; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%236b7280\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position: right 10px center;">
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5" selected>5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                    </select>
+                                </div>
+
+                                <div style="margin-bottom: 8px;">
+                                    <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">FAQ Topics</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="faq-topics" value="productUsage" checked style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Product Usage</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="faq-topics" value="technicalSpecifications" checked style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Technical Specifications</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="faq-topics" value="careInstructions" style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Care Instructions</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="faq-topics" value="warrantyInfo" style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Warranty Information</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trust Section -->
+                        <div id="trust-section-container" style="background-color: #1e1e36; border-radius: 10px; padding: 16px; margin-bottom: 24px;">
+                            <div style="display: flex; align-items: center; margin-bottom: 14px;">
+                                <div style="background-color: #4CAF50; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; margin-right: 12px; flex-shrink: 0;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                                    </svg>
+                                </div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: #ffffff;">Trust Section</h3>
+                            </div>
+
+                            <div style="margin-bottom: 14px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <div class="custom-checkbox" style="width: 20px; height: 20px; position: relative; margin-right: 10px;">
+                                        <input type="checkbox" id="ai-generate-guarantee" style="position: absolute; opacity: 0; width: 0; height: 0;" data-color="#4CAF50">
+                                        <div class="checkbox-display" style="width: 20px; height: 20px; border: 2px solid #3a3a52; border-radius: 4px; background-color: #242442; transition: all 0.2s; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                                            <span class="checkmark" style="color: white; font-size: 14px; opacity: 0; transition: opacity 0.1s;">&#10003;</span>
+                                        </div>
+                                    </div>
+                                    <span style="font-size: 15px; color: #ffffff;">Add Guarantee, Shipping & Return Policy to build buyer confidence</span>
+                                </label>
+                            </div>
+
+                            <!-- Trust Section Settings (Initially Hidden) -->
+                            <div id="guarantee-settings" style="display: none; margin-top: 12px;">
+                                <div style="margin-bottom: 16px;">
+                                    <label for="guarantee-type" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">Guarantee Type</label>
+                                    <select id="guarantee-type" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; background-color: #242442; font-size: 14px; color: #e0e0e0; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%236b7280\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position: right 10px center;">
+                                        <option value="Satisfaction Guarantee" selected>Satisfaction Guarantee</option>
+                                        <option value="Money-Back Guarantee">Money-Back Guarantee</option>
+                                        <option value="Lifetime Guarantee">Lifetime Guarantee</option>
+                                        <option value="Limited Warranty">Limited Warranty</option>
+                                    </select>
+                                    <p style="margin: 4px 0 0; font-size: 12px; color: #9ca3af;">The type of guarantee you offer to customers</p>
+                                </div>
+
+                                <div style="margin-bottom: 16px;">
+                                    <label for="refund-policy-period" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">Refund Policy Period</label>
+                                    <select id="refund-policy-period" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; background-color: #242442; font-size: 14px; color: #e0e0e0; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%236b7280\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position: right 10px center;">
+                                        <option value="7 Days">7 Days</option>
+                                        <option value="14 Days" selected>14 Days</option>
+                                        <option value="30 Days">30 Days</option>
+                                        <option value="60 Days">60 Days</option>
+                                        <option value="90 Days">90 Days</option>
+                                        <option value="1 Year">1 Year</option>
+                                        <option value="Lifetime">Lifetime</option>
+                                        <option value="Custom">Custom</option>
+                                    </select>
+                                    <div id="refund-policy-period-custom-container" style="margin-top: 8px; display: none;">
+                                        <input type="text" id="refund-policy-period-custom" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; font-size: 14px;" placeholder="Enter custom refund period">
+                                    </div>
+                                    <p style="margin: 4px 0 0; font-size: 12px; color: #9ca3af;">How long customers have to request a refund</p>
+                                </div>
+
+                                <div style="margin-bottom: 16px;">
+                                    <label for="refund-processing-timeline" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">Refund Processing Timeline</label>
+                                    <select id="refund-processing-timeline" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; background-color: #242442; font-size: 14px; color: #e0e0e0; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%236b7280\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position: right 10px center;">
+                                        <option value="Immediate">Immediate</option>
+                                        <option value="Within 24 Hours" selected>Within 24 Hours</option>
+                                        <option value="Within 48 Hours">Within 48 Hours</option>
+                                        <option value="3-5 Business Days">3-5 Business Days</option>
+                                        <option value="5-7 Business Days">5-7 Business Days</option>
+                                        <option value="7-14 Business Days">7-14 Business Days</option>
+                                        <option value="Custom">Custom</option>
+                                    </select>
+                                    <div id="refund-processing-timeline-custom-container" style="margin-top: 8px; display: none;">
+                                        <input type="text" id="refund-processing-timeline-custom" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; font-size: 14px;" placeholder="Enter custom refund processing timeline">
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 16px;">
+                                    <label for="shipping-time" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #e0e0e0;">Shipping Time</label>
+                                    <select id="shipping-time" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; background-color: #242442; font-size: 14px; color: #e0e0e0; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,<svg width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%236b7280\"><path d=\"M7 10l5 5 5-5z\"/></svg>'); background-repeat: no-repeat; background-position: right 10px center;">
+                                        <option value="Same Day">Same Day</option>
+                                        <option value="Next Day">Next Day</option>
+                                        <option value="2-3 Business Days" selected>2-3 Business Days</option>
+                                        <option value="3-5 Business Days">3-5 Business Days</option>
+                                        <option value="5-7 Business Days">5-7 Business Days</option>
+                                        <option value="7-14 Business Days">7-14 Business Days</option>
+                                        <option value="Custom">Custom</option>
+                                    </select>
+                                    <div id="shipping-time-custom-container" style="margin-top: 8px; display: none;">
+                                        <input type="text" id="shipping-time-custom" style="width: 100%; padding: 10px; border: 1px solid #3a3a52; border-radius: 8px; font-size: 14px;" placeholder="Enter custom shipping time">
+                                    </div>
+                                </div>
+
+                                <!-- Policy Components Section -->
+                                <div style="background-color: #1e1e36; border-radius: 8px; padding: 14px; margin-bottom: 10px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#8a2be2" style="margin-right: 8px;">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6z"/>
+                                            <path d="M14 15h-4v-2h4v2zm0-4h-4v-2h4v2z"/>
+                                        </svg>
+                                        <h4 style="margin: 0; font-size: 15px; font-weight: 600; color: #ffffff;">Policy Components</h4>
+                                    </div>
+
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="policy-components" value="Return Process" checked style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Return Process</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="policy-components" value="Refund Timeline" checked style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Refund Timeline</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="policy-components" value="Shipping Details" style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Shipping Details</span>
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; cursor: pointer;">
+                                            <input type="checkbox" name="policy-components" value="Contact Information" style="width: 16px; height: 16px; accent-color: #FF6B35; border-radius: 4px;">
+                                            <span>Contact Information</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        </div><!-- /ai-tab-faq-trust -->
+                    </div>
+                    <!-- End AI Product Optimizer Design -->
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <!-- End of AI Tools Section -->
+
+        <!-- Synced Title Field -->
+        <div id="descTabTitleContainer" style="margin-bottom: 12px; padding: 0 5px;">
+            <div class="lbl" style="margin-bottom: 5px; font-size: 14px;">Title:
+                <p class="tooltip-gui" style="margin-bottom: 0; display: inline-block;"><img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png">
+                    <span class="tooltip-text">Edit the product title. Changes sync with the Product tab.</span></p>
+            </div>
+            <input type="text" id="descTabTitle" style="font-size: 16px; height: 26px; width: 100%; box-sizing: border-box;" class="in" placeholder="Product title">
+        </div>
+
+        <div id="descriptionCon">
+            <div class="lib" style="margin-right: 5px">
+                <div class="custom_description_checkboxes_row desc-selector-row">
+                    <div class="desc-pill-group">
+                        <label class="desc-pill desc-pill-active" for="default_description_check">
+                            <input type="checkbox" id="default_description_check" value="default_desc" class="description_checkbox" checked>
+                            <span>Basic Description</span>
+                        </label>
+                        <label class="desc-pill" for="full_description_check" style="display: none;">
+                            <input type="checkbox" id="full_description_check" value="full_desc" class="description_checkbox">
+                            <span>Extended Description</span>
+                        </label>
+                        <label class="desc-pill" for="custom_description_check">
+                            <input type="checkbox" id="custom_description_check" value="custom_desc" class="description_checkbox">
+                            <span>Custom Template</span>
+                        </label>
+                        <div class="custom_description_select_container" style="display: none;">
+                            <select class="desc-template-select" id="importify-custom-description">
+                                <option value="custom">Custom description</option>
+                                <option value="__new_template__">+ New Template</option>
+                            </select>
+                            <button class="desc-template-new-btn show-custom-description" style="display: none !important;">+ New Template</button>
+                        </div>
+                    </div>
+                    <div class="desc-row-right">
+                        <div class="desc-include-video-toggle">
+                            <span class="desc-video-label">INCLUDE VIDEO</span>
+                            <label class="desc-video-switch">
+                                <input type="checkbox" id="add_first_video_checkbox" value="add_video">
+                                <span class="desc-video-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div>               
+                </div>
+                                
+                                
+                                
+                                
+                                
+
+                            </div>
+                            <div class="show_wix" style="display: none!important;">Description can be a maximum of 8000 characters long</div>
+                           <!--  <div contenteditable="true" style="font-size: 16px;" id="description" data-spm-anchor-id="a2g0o.detail.0.i7.55e42973woLUUS" class=""><pre></pre></div> -->
+                           <textarea id="description"></textarea>
+                        </div>
+
+                        <!-- SEO Section -->
+                        <div class="right-section-collapse right-section-closed-collapse closed" style="margin-top: 15px;">
+                          <div class="blk sectionPadding" style="margin-bottom: 5px;">
+                            <div class="sectionTitle section-title-expandable">
+                              &nbsp;SEO
+                              <span class="icon" style="float: right;"><i class="fas fas-plus" style="font-style: normal;">+</i></span>
+                            </div>
+                            <div class="collapse-content" style="padding: 15px 20px;">
+                              <div style="margin-bottom: 10px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                                  <div class="lbl" style="margin-bottom: 0;">Meta Description</div>
+                                  <button type="button" id="ai-generate-meta-desc-btn" title="Generate meta description with AI" style="display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 500; cursor: pointer; font-family: 'Inter', -apple-system, sans-serif; line-height: 1.4; white-space: nowrap; transition: all 0.15s ease; border: 1px solid rgba(255,107,53,0.35); background: rgba(255,107,53,0.08); color: #FF6B35;" onmouseover="this.style.background='rgba(255,107,53,0.18)';this.style.borderColor='rgba(255,107,53,0.5)'" onmouseout="this.style.background='rgba(255,107,53,0.08)';this.style.borderColor='rgba(255,107,53,0.35)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF6B35" style="margin-right:4px;"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5L8 2z"/><path d="M18 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>Generate</button>
+                                </div>
+                                <textarea id="gui-meta-description" class="in" style="height: 80px; width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit;" maxlength="160" placeholder="Brief product description for search engines (max 160 characters)"></textarea>
+                                <div style="font-size: 11px; color: #9ca3af; margin-top: 4px; text-align: right;">
+                                  <span id="gui-meta-desc-count">0</span>/160
+                                </div>
+                              </div>
+                            </div>
+                            <div class="clearfix"></div>
+                          </div>
+                          <div class="clearfix"></div>
+                        </div>
+
+       </div>
+      </article>
+      <article class="accordion-item" data-actab-group="0" data-actab-id="2">
+      <h4 class="accordion-item__label" style="display:none;">Variants</h4>
+
+      <div class="accordion-item__container">        
+          <div class="blk pricing variantsDiv">
+          <div class="sectionTitle" style="margin-bottom: 14px; margin-left:-8px;">Variants</div>
+                        <div class="variant-selection-cards">
+                            <label class="variant-card variant-card-active" for="all_variants">
+                                <input type="radio" id="all_variants" checked="" name="selecting_variants" style="position: absolute; opacity: 0;">
+                                <div class="variant-card-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                </div>
+                                <div class="variant-card-text">
+                                    <span class="variant-card-title">Import All</span>
+                                    <span class="variant-card-desc">Every variant option</span>
+                                </div>
+                            </label>
+                            <label class="variant-card" for="price_switch">
+                                <input id="price_switch" type="radio" name="selecting_variants" style="position: absolute; opacity: 0;">
+                                <input id="unselect" class="old-site" type="checkbox" checked="" style="display: none">
+                                <div class="variant-card-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 11 12 14 22 4"></polyline>
+                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                    </svg>
+                                </div>
+                                <div class="variant-card-text">
+                                    <span class="variant-card-title">Select Variants</span>
+                                    <span class="variant-card-desc">Choose specific ones</span>
+                                </div>
+                            </label>
+                            <label class="variant-card" for="multipleRadio">
+                                <div id="multiple" style="display: inline; position: absolute; opacity: 0;">
+                                    <input type="radio" name="selecting_variants" id="multipleRadio" class="txtTop" style="outline: none">
+                                </div>
+                                <div class="variant-card-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 3h5v5"></path>
+                                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                                        <path d="M8 21H3v-5"></path>
+                                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                                    </svg>
+                                </div>
+                                <div class="variant-card-text">
+                                    <span class="variant-card-title">Split into Products</span>
+                                    <span class="variant-card-desc">Create individual listings</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="variant-toolbar" style="display: none;">
+                            <div class="variant-toolbar-left">
+                                <span class="variant-count-badge">0 variants</span>
+                                <button type="button" id="ai-translate-variants-btn" class="variant-translate-btn" title="AI translate variant names">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5L8 2z"/><path d="M18 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>
+                                    <span>Translate</span>
+                                </button>
+                                <span class="variant-translate-tooltip">&#9432;<span class="variant-translate-tooltip-text">If you are on a Gold subscription and plan to use AliExpress order fulfillment automation, do not translate or change the variant names.</span></span>
+                            </div>
+                            <div class="variant-toolbar-toggles"></div>
+                        </div>
+                        <div class="row" id="var_price">
+                        </div>
+                        <div id="multipleBox">
+                            <!-- Populated dynamically by split-handler.js -->
+                        </div>
+  
+                    </div>
+          <div class="blk inventory">
+                        <div class="sectionTitle" style="float: left">Inventory</div>
+                        <div style="float: right; margin-right: 27px; display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 13px; color: #9ca3af; font-weight: 500;">Separate to Variants?</span>
+                            <label class="desc-video-switch">
+                                <input id="switch" type="checkbox">
+                                <span class="desc-video-slider"></span>
+                            </label>
+                        </div>
+                        
+                        
+                 <div class="row blk"  id="sku">  
+                        
+                 <div style="width:40%; float:left;">
+                            <div class="lbl">Product SKU</div>
+                            <input id="sku_global" class="in" type="text">
+                 </div>                        
+                 <div style="width:40%; float:right;">
+                            <div class="lbl">Product Barcode</div>
+                            <input id="barcode_global" class="in" type="text">
+                 </div>
+                 <div class="missing" style="float: left;color: red;"></div>
+                 </div>
+
+        </div>
+      </div>
+     </article>        
+      <article class="accordion-item" data-actab-group="0" data-actab-id="3">
+        <h4 class="accordion-item__label" style="display:none;">Images </h4>
+        <div class="accordion-item__container">
+         <div style="margin-top: 0px;">
+             <div class="images-tab-header">
+                 <div class="images-tab-title">Images</div>
+                 <div class="images-tab-controls">
+                     <span class="images-tab-hint">Select which images to import:</span>
+                     <div class="images-tab-select-all">
+                         <span>Select All</span>
+                         <label class="importify-switch" style="margin: 0;"><input type="checkbox" id="select_all_images" /><span class="importify-slider"></span></label>
+                     </div>
+                 </div>
+             </div>
+             <div id="importify_images"></div>
+         </div>
+         </div>
+      </article>
+        <article class="accordion-item video-tab" data-actab-group="0" data-actab-id="4" style="display: none;">
+            <h4 class="accordion-item__label" style="display:none;">Videos</h4>
+            <div class="accordion-item__container video-tab-container">
+                <div style="margin-top: 0px;">
+                    <div class="sectionTitle" style="margin-bottom: 12px;">Videos</div>
+                        <h4>Select which videos to import:</h4>
+                        <div id ="videos">
+                            <div class="videos-no-text">No videos found for this product</div>
+                        </div>
+                    <div class="video-plan-limitation blk-limits" style="display: none;">
+                        <div class="sectionTitle" style="margin: 20px 5px;">Videos</div>
+                        <div class="video-plan-limitation-text" style="margin: 40px">
+                            <p style="font-size: 20px">
+                                This option is available only on the premium and gold plan
+                            </p>
+                            <button data-href="https://app.importify.net/dashboard/site/subscribe" style="margin-top:28px" class="open-link btn importify-button-design">Upgrade here</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- Settings Tab -->
+        <article class="accordion-item" data-actab-group="0" data-actab-id="5">
+            <h4 class="accordion-item__label" style="display:none;">Settings</h4>
+            <div class="accordion-item__container">
+                <div class="gui-settings-container">
+                    <!-- Sub-tab Navigation -->
+                    <div class="gui-settings-subtabs-nav">
+                        <div class="gui-settings-subtabs-toggle">
+                            <button class="gui-settings-subtab-pill active" data-settings-tab="gui-settings-general-tab">General</button>
+                            <button class="gui-settings-subtab-pill" data-settings-tab="gui-settings-store-tab">Store</button>
+                            <button class="gui-settings-subtab-pill" data-settings-tab="gui-settings-ai-tab">AI</button>
+                            <button class="gui-settings-subtab-pill" data-settings-tab="gui-settings-design-tab">Design</button>
+                            <button class="gui-settings-subtab-pill" data-settings-tab="gui-settings-pricing-tab">Pricing</button>
+                        </div>
+                    </div>
+
+                    <!-- General Tab -->
+                    <div class="gui-settings-subtab-panel active" id="gui-settings-general-tab">
+                        <div class="gui-general-settings-container">
+                            <!-- Default Description Type -->
+                            <div class="gui-general-setting-row">
+                                <div class="gui-general-setting-label">
+                                    <span class="gui-general-setting-title">Default Description</span>
+                                    <span class="gui-general-setting-desc">Choose which description type to use by default when importing products</span>
+                                </div>
+                                <div class="gui-general-setting-control">
+                                    <div class="gui-general-pill-toggle" id="importify-default-desc-type-toggle">
+                                        <span class="gui-general-pill selected" data-value="default_desc">Basic</span>
+                                        <span class="gui-general-pill" data-value="full_desc">Extended</span>
+                                        <span class="gui-general-pill" data-value="custom_desc">Custom Template</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Default Product Status -->
+                            <div class="gui-general-setting-row">
+                                <div class="gui-general-setting-label">
+                                    <span class="gui-general-setting-title">Default Product Status</span>
+                                    <span class="gui-general-setting-desc">Set whether imported products are active or draft by default</span>
+                                </div>
+                                <div class="gui-general-setting-control">
+                                    <div class="gui-general-pill-toggle" id="importify-default-status-toggle">
+                                        <span class="gui-general-pill selected" data-value="true">Active</span>
+                                        <span class="gui-general-pill" data-value="false">Draft</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Store Tab -->
+                    <div class="gui-settings-subtab-panel" id="gui-settings-store-tab">
+                        <div class="gui-store-info-container">
+                            <div class="gui-store-info-row">
+                                <span class="gui-store-info-label">Store</span>
+                                <span class="gui-store-info-value" id="gui-store-url">—</span>
+                            </div>
+                            <div class="gui-store-info-row">
+                                <span class="gui-store-info-label">Platform</span>
+                                <span class="gui-store-info-value" id="gui-store-platform">—</span>
+                            </div>
+                            <div class="gui-store-info-row">
+                                <span class="gui-store-info-label">Plan</span>
+                                <span class="gui-store-info-value gui-store-plan-value">
+                                    <span id="gui-store-plan">—</span>
+                                    <a href="https://app.importify.net/dashboard/site/subscribe" target="_blank" rel="noopener noreferrer" class="gui-store-upgrade-link" id="gui-store-upgrade" style="display: none;">Upgrade</a>
+                                </span>
+                            </div>
+                            <div class="gui-store-info-row">
+                                <span class="gui-store-info-label">Status</span>
+                                <span class="gui-store-status-badge" id="gui-store-status">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Tab -->
+                    <div class="gui-settings-subtab-panel" id="gui-settings-ai-tab">
+                        <div class="gui-ai-container">
+                            <div class="gui-ai-preview">
+                                <h3>Boost Product Content with AI</h3>
+                                <p>Powered by OpenAI — Supports all latest GPT models</p>
+                            </div>
+
+                            <div class="gui-ai-field-group">
+                                <label for="gui-ai-apiKey">OpenAI API Key:</label>
+                                <input type="password" id="gui-ai-apiKey" class="gui-ai-input" placeholder="Enter your OpenAI API key here">
+                            </div>
+
+                            <div class="gui-ai-model-row" id="gui-ai-model-section" style="display: none;">
+                                <label for="gui-ai-model-select">OpenAI Model:</label>
+                                <div class="gui-ai-model-controls">
+                                    <select id="gui-ai-model-select" class="gui-ai-select">
+                                        <option value="gpt-5.2" selected>gpt-5.2 (default)</option>
+                                    </select>
+                                    <button id="gui-ai-refresh-models" class="gui-ai-btn gui-ai-btn-secondary" title="Fetch available models from OpenAI">&#8635; Refresh</button>
+                                </div>
+                            </div>
+
+                            <div class="gui-ai-buttons">
+                                <button id="gui-ai-save" class="gui-ai-btn gui-ai-btn-primary">Save API Key</button>
+                                <button id="gui-ai-remove" class="gui-ai-btn gui-ai-btn-danger hidden">Remove API Key</button>
+                                <button id="gui-ai-test" class="gui-ai-btn gui-ai-btn-secondary">Test API Key</button>
+                            </div>
+
+                            <div id="gui-ai-status" class="gui-ai-status" style="display: none;"></div>
+
+                            <div id="gui-ai-instructions" class="gui-ai-instructions">
+                                <h4>How to get an OpenAI API Key:</h4>
+                                <ol>
+                                    <li>Go to the <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API Keys page</a>.</li>
+                                    <li>Sign up or log in to your OpenAI account.</li>
+                                    <li>Click "+ Create new secret key".</li>
+                                    <li>Copy the generated key (starts with <strong>sk-</strong>).</li>
+                                    <li>Paste it above and click "Save API Key".</li>
+                                </ol>
+                                <div class="gui-ai-cost-info">
+                                    Using the OpenAI API may incur costs based on your usage. Set up billing and usage limits in your OpenAI account.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Design Tab -->
+                    <div class="gui-settings-subtab-panel" id="gui-settings-design-tab">
+                        <div class="gui-settings-theme-row">
+                            <span class="gui-settings-theme-label">Theme</span>
+                            <div class="gui-settings-theme-toggle" id="gui-settings-theme-toggle">
+                                <button class="gui-settings-theme-pill active" data-theme="dark">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                                    Dark
+                                </button>
+                                <button class="gui-settings-theme-pill" data-theme="light">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                                    Light
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Tab -->
+                    <div class="gui-settings-subtab-panel" id="gui-settings-pricing-tab">
+                        <div id="cost_currency_behavior_section" style="padding: 16px 0;">
+                          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <span class="gui-pricing-label">Currency Conversion Direction</span>
+                            <p class="tooltip-gui" style="display: inline-block; margin: 0; vertical-align: middle;">
+                              <img src="chrome-extension://__MSG_@@extension_id__/icons/info_icon.png" style="vertical-align: middle;">
+                              <span id="cost_behavior_tooltip" class="tooltip-text" style="bottom: 0px; font-size: 14px; font-weight: 600; min-width: 300px;">Choose how the exchange rate is applied to the supplier price.</span>
+                            </p>
+                          </div>
+                          <div class="cost-behavior-toggle">
+                            <span class="cost-behavior-pill selected" data-value="multiply">Multiply by rate (Cost × Rate)</span>
+                            <span class="cost-behavior-pill" data-value="divide">Divide by rate (Cost ÷ Rate)</span>
+                          </div>
+                          <div id="cost_behavior_example" style="margin-top: 10px; font-size: 12px; color: #9ca3af; padding: 8px 12px; background: rgba(255,255,255,0.04); border-radius: 8px;"></div>
+                          <input type="hidden" id="cost_currency_behavior" value="multiply">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+   </section>
+
+
+        <div id="addType" class="hide">
+            <div id="bottomButtonImportify"></div>
+                    <div class="sectionTitle">Mode</div>
+                </div>
+                <div id="addType1" style="display: none">
+                    <button class="btn1" id="addBtnSec1">Override Product</button>
+                    <br>
+                    <br>
+                    <div class="sectionTitle">Mode</div>
+                    <br>
+                </div>
+   
+   
+     
+   </div>   <!---maindiv--> 
+      
+      
+           
+           
+           
+           
+    </div>
+</div>
+
+
+
+</article> 
+</div>
+
+<style>
+/* API Key Modal styles to ensure it's on top of everything */
+#api-key-modal {
+    display: none; /* Removed !important - JS will handle showing/hiding */
+    position: fixed !important;
+    z-index: 2147483647 !important; /* Maximum possible z-index */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0,0,0,0.75) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important; /* Hide body scroll */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+#api-key-modal * { /* Apply box-sizing to all children */
+    box-sizing: border-box !important;
+}
+
+#api-key-modal .modal-content {
+    position: relative !important;
+    /* Centering handled by flex on parent */
+    margin: 0 auto !important;
+    width: 700px !important;
+    max-width: 95% !important; /* Slightly less than full width */
+    max-height: 90vh !important; /* Limit height */
+    overflow-y: auto !important; /* Enable scrolling */
+    background: #242442 !important;
+    padding: 0 !important; /* Reset padding, apply to inner */
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+    border: 1px solid #3a3a52 !important;
+    color: #e0e0e0 !important; /* Default text color */
+    font-size: 14px !important; /* Default font size */
+}
+
+#api-key-modal .modal-header {
+    padding: 16px 24px !important;
+    border-bottom: 1px solid #3a3a52 !important;
+    background-color: #1e1e36 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+#api-key-modal .modal-header h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #e0e0e0 !important;
+}
+
+#api-key-modal .modal-header .close {
+    cursor: pointer !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #999 !important;
+    font-weight: bold !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+#api-key-modal .modal-header .close:hover {
+    color: #FF6B35 !important;
+}
+
+#api-key-modal .modal-body {
+    padding: 24px !important;
+    line-height: 1.6 !important;
+}
+
+#api-key-modal .modal-section {
+    margin-bottom: 24px !important;
+}
+#api-key-modal .modal-section:last-child {
+    margin-bottom: 0 !important;
+}
+
+#api-key-modal .modal-description {
+    margin-bottom: 15px !important;
+    color: #9ca3af !important;
+    font-size: 14px !important;
+}
+
+#api-key-modal .input-group {
+    display: flex !important;
+    margin: 10px 0 !important; /* Adjusted margin */
+}
+
+#api-key-modal .api-key-input {
+    flex: 1 !important;
+    padding: 10px !important;
+    border: 1px solid #3a3a52 !important;
+    border-radius: 4px 0 0 4px !important;
+    font-size: 14px !important;
+    color: #e0e0e0 !important;
+}
+#api-key-modal .api-key-input:focus {
+    outline: none !important;
+    border-color: #FF6B35 !important;
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2) !important;
+}
+
+#api-key-modal .save-button {
+    padding: 10px 15px !important;
+    background: linear-gradient(135deg, #FF8C42, #F44336) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 0 4px 4px 0 !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    transition: background-color 0.2s !important;
+}
+#api-key-modal .save-button:hover {
+    background: linear-gradient(135deg, #F44336, #FF8C42) !important;
+}
+
+#api-key-modal .instructions-section h4 {
+    margin-bottom: 12px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #e0e0e0 !important;
+}
+
+#api-key-modal ol.setup-steps {
+    padding-left: 25px !important;
+    margin: 0 !important;
+    list-style-type: decimal !important;
+    color: #e0e0e0 !important;
+    font-size: 14px !important;
+}
+#api-key-modal ol.setup-steps li {
+    margin-bottom: 10px !important;
+    line-height: 1.5 !important;
+}
+#api-key-modal ol.setup-steps li strong {
+    font-weight: 600 !important;
+    color: #e0e0e0 !important;
+}
+
+#api-key-modal ul.sub-steps {
+    padding-left: 20px !important;
+    margin: 5px 0 0 0 !important;
+    list-style-type: disc !important;
+}
+
+/* Specific fix for sub-steps styling */
+#api-key-modal ul.sub-steps li {
+    font-size: 13px !important;
+    color: #9ca3af !important;
+    font-weight: normal !important;
+    margin-bottom: 5px !important;
+}
+
+#api-key-modal ul.sub-steps li a.external-link {
+    color: #FF8C42 !important; /* Explicit link color */
+    text-decoration: underline !important;
+    font-weight: normal !important; /* Override potential bold */
+    font-size: 13px !important;
+}
+#api-key-modal ul.sub-steps li a.external-link:hover {
+    color: #FF6B35 !important;
+}
+
+#api-key-modal .api-note {
+    background: #1e1e36 !important;
+    padding: 10px !important;
+    margin-top: 20px !important;
+    border-left: 4px solid #ffcc00 !important;
+    font-size: 13px !important;
+    color: #9ca3af !important;
+}
+#api-key-modal .api-note strong {
+    font-weight: 600 !important;
+    color: #ffcc00 !important;
+    display: block !important;
+    margin-bottom: 5px !important;
+}
+#api-key-modal .api-note ul {
+    padding-left: 20px !important;
+    margin: 5px 0 0 0 !important;
+    list-style-type: disc !important;
+}
+#api-key-modal .api-note ul li {
+    margin-bottom: 5px !important;
+}
+
+/* Styles for AI Result Confirmation Modal */
+#ai-result-confirm-modal {
+    display: none; /* Initially hidden, JS controls visibility */
+    position: fixed !important;
+    z-index: 2147483646 !important; /* High z-index, but below API modal if both shown */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0,0,0,0.75) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important; /* Prevent body scroll */
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+    box-sizing: border-box !important;
+}
+
+#ai-result-confirm-modal * {
+    box-sizing: border-box !important;
+}
+
+#ai-result-confirm-modal .modal-content {
+    position: relative !important;
+    margin: 0 auto !important;
+    width: auto !important;
+    min-width: 500px !important;
+    max-width: 650px !important;
+    max-height: 90vh !important;
+    background: #242442 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+    border: 1px solid #3a3a52 !important;
+    overflow: hidden !important; /* Clip content, scrolling handled by body */
+    display: flex !important; /* Use flex for vertical layout */
+    flex-direction: column !important;
+    color: #e0e0e0 !important; /* Default text color */
+    font-size: 14px !important; /* Default font size */
+}
+
+#ai-result-confirm-modal .modal-header {
+    padding: 16px 24px !important;
+    border-bottom: 1px solid #3a3a52 !important;
+    background-color: #1e1e36 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-shrink: 0 !important; /* Prevent header from shrinking */
+}
+
+#ai-result-confirm-modal .modal-header h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #e0e0e0 !important;
+}
+
+#ai-result-confirm-modal .modal-header .close {
+    cursor: pointer !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #9ca3af !important;
+    font-weight: bold !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+#ai-result-confirm-modal .modal-header .close:hover {
+    color: #9ca3af !important;
+}
+
+#ai-result-confirm-modal .modal-body {
+    padding: 24px !important;
+    text-align: left !important;
+    overflow-y: auto !important; /* Enable scrolling for body content */
+    flex-grow: 1 !important; /* Allow body to take available space */
+    line-height: 1.5 !important;
+}
+
+#ai-result-confirm-modal .modal-body p {
+    margin-bottom: 16px !important;
+    font-size: 15px !important;
+    color: #9ca3af !important;
+    text-align: left !important;
+}
+
+#ai-result-confirm-modal .modal-body label {
+    display: block !important;
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #e0e0e0 !important;
+}
+
+#ai-result-confirm-modal .modal-body input[type="text"],
+#ai-result-confirm-modal .modal-body div[contenteditable="true"] {
+    width: 100% !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: 1px solid #3a3a52 !important;
+    border-radius: 6px !important;
+    color: #e0e0e0 !important;
+    background-color: #1e1e36 !important;
+}
+#ai-result-confirm-modal .modal-body input[type="text"]:focus,
+#ai-result-confirm-modal .modal-body div[contenteditable="true"]:focus {
+    outline: none !important;
+    border-color: #FF6B35 !important;
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2) !important;
+}
+
+#ai-result-confirm-modal .modal-body div[contenteditable="true"] {
+    resize: vertical !important;
+    min-height: 150px !important;
+    max-height: 300px !important;
+    height: 200px !important;
+    overflow-y: auto !important;
+    background-color: #1e1e36 !important;
+}
+
+#ai-result-confirm-modal .modal-footer {
+    padding: 16px 24px !important;
+    background-color: #242442 !important;
+    border-top: 1px solid #3a3a52 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-shrink: 0 !important; /* Prevent footer from shrinking */
+}
+
+#ai-result-confirm-modal .modal-footer label {
+    font-size: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    cursor: pointer !important;
+    color: #9ca3af !important;
+    margin: 0 !important;
+}
+
+#ai-result-confirm-modal .modal-footer input[type="checkbox"] {
+    margin-right: 6px !important;
+    height: 16px !important;
+    width: 16px !important;
+    accent-color: #FF6B35 !important;
+}
+
+#ai-result-confirm-modal .modal-footer .flex {
+    display: flex !important;
+    gap: 8px !important; /* Use gap for spacing */
+}
+
+#ai-result-confirm-modal .modal-footer button.btn {
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s, box-shadow 0.2s !important;
+}
+#ai-result-confirm-modal .modal-footer button#ai-confirm-cancel {
+    background-color: #3a3a52 !important;
+    color: #e0e0e0 !important;
+}
+#ai-result-confirm-modal .modal-footer button#ai-confirm-cancel:hover {
+    background-color: #4a4a62 !important;
+}
+#ai-result-confirm-modal .modal-footer button#ai-confirm-replace {
+    background: linear-gradient(135deg, #FF8C42, #F44336) !important;
+    color: white !important;
+}
+#ai-result-confirm-modal .modal-footer button#ai-confirm-replace:hover {
+    background: linear-gradient(135deg, #F44336, #FF8C42) !important;
+}
+
+/* Quota Exceeded Modal styles */
+#quota-exceeded-modal {
+    display: none;
+    position: fixed !important;
+    z-index: 2147483647 !important; /* Maximum possible z-index */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0,0,0,0.75) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+#quota-exceeded-modal * {
+    box-sizing: border-box !important;
+}
+
+#quota-exceeded-modal .modal-content {
+    position: relative !important;
+    margin: 0 auto !important;
+    width: 500px !important;
+    max-width: 95% !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    background: #242442 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+    border: 1px solid #3a3a52 !important;
+    color: #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#quota-exceeded-modal .modal-header {
+    padding: 16px 24px !important; /* Light red background */
+    border-bottom: 1px solid #3a3a52 !important; /* Light red background */
+    background-color: rgba(244, 67, 54, 0.1) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+#quota-exceeded-modal .modal-header h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #dc2626 !important; /* Red color for error */
+}
+
+#quota-exceeded-modal .modal-header .close {
+    cursor: pointer !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #dc2626 !important;
+    font-weight: bold !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+#quota-exceeded-modal .modal-header .close:hover {
+    color: #b91c1c !important;
+}
+
+#quota-exceeded-modal .modal-body {
+    padding: 24px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+#quota-exceeded-modal .modal-body p {
+    margin-bottom: 16px !important;
+    color: #9ca3af !important;
+    font-size: 15px !important;
+}
+
+#quota-exceeded-modal .modal-body p:last-child {
+    margin-bottom: 0 !important;
+}
+
+#quota-exceeded-modal .modal-footer {
+    padding: 16px 24px !important;
+    background-color: #242442 !important;
+    border-top: 1px solid #3a3a52 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+#quota-exceeded-modal .help-button {
+    padding: 12px 24px !important;
+    background: #dc2626 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s !important;
+}
+
+#quota-exceeded-modal .help-button:hover {
+    background: #b91c1c !important;
+}
+
+/* RTL support for quota exceeded modal */
+#quota-exceeded-modal[dir="rtl"] .modal-body {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+#quota-exceeded-modal[dir="rtl"] .modal-header {
+    direction: rtl !important;
+}
+
+/* Missing Product Information Modal styles */
+#missing-product-info-modal {
+    display: none;
+    position: fixed !important;
+    z-index: 2147483647 !important; /* Maximum possible z-index */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0,0,0,0.75) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+#missing-product-info-modal * {
+    box-sizing: border-box !important;
+}
+
+#missing-product-info-modal .modal-content {
+    position: relative !important;
+    margin: 0 auto !important;
+    width: 500px !important;
+    max-width: 95% !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    background: #242442 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+    border: 1px solid #3a3a52 !important;
+    color: #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#missing-product-info-modal .modal-header {
+    padding: 16px 24px !important;
+    border-bottom: 1px solid #3a3a52 !important;
+    background-color: rgba(244, 67, 54, 0.1) !important; /* Light red background */
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+#missing-product-info-modal .modal-header h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #dc2626 !important; /* Red color for warning */
+}
+
+#missing-product-info-modal .modal-header .close {
+    cursor: pointer !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #dc2626 !important;
+    font-weight: bold !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+#missing-product-info-modal .modal-header .close:hover {
+    color: #b91c1c !important;
+}
+
+#missing-product-info-modal .modal-body {
+    padding: 24px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+#missing-product-info-modal .modal-body p {
+    margin-bottom: 16px !important;
+    color: #9ca3af !important;
+    font-size: 15px !important;
+}
+
+#missing-product-info-modal .modal-body p:last-child {
+    margin-bottom: 0 !important;
+}
+
+#missing-product-info-modal .modal-footer {
+    padding: 16px 24px !important;
+    background-color: #242442 !important;
+    border-top: 1px solid #3a3a52 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+#missing-product-info-modal .help-button {
+    padding: 12px 24px !important;
+    background: #dc2626 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s !important;
+}
+
+#missing-product-info-modal .help-button:hover {
+    background: #b91c1c !important;
+}
+
+/* RTL support for missing product info modal */
+#missing-product-info-modal[dir="rtl"] .modal-body {
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+#missing-product-info-modal[dir="rtl"] .modal-header {
+    direction: rtl !important;
+}
+
+// ... existing code ...
+
+/* ===== LIGHT THEME OVERRIDES FOR INLINE MODALS ===== */
+
+/* --- API Key Modal --- */
+[data-importify-theme="light"] #api-key-modal .modal-content {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
+}
+[data-importify-theme="light"] #api-key-modal .modal-header {
+    background-color: #f5f5f7 !important;
+    border-bottom: 1px solid #d1d5db !important;
+}
+[data-importify-theme="light"] #api-key-modal .modal-header h3 {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #api-key-modal .modal-description {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #api-key-modal .api-key-input {
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+}
+[data-importify-theme="light"] #api-key-modal .instructions-section h4 {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #api-key-modal .setup-steps li {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #api-key-modal .sub-steps li {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #api-key-modal .api-note {
+    background: #f5f5f7 !important;
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #api-key-modal .api-note ul li {
+    color: #6b7280 !important;
+}
+
+/* --- AI Result Confirm Modal --- */
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-content {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-header {
+    background-color: #f5f5f7 !important;
+    border-bottom: 1px solid #d1d5db !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-header h3 {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-body p {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-body label {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-body input[type="text"],
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-body div[contenteditable="true"] {
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    background-color: #ffffff !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-footer {
+    background-color: #f5f5f7 !important;
+    border-top: 1px solid #d1d5db !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-footer label {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-footer button#ai-confirm-cancel {
+    background-color: #e5e7eb !important;
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #ai-result-confirm-modal .modal-footer button#ai-confirm-cancel:hover {
+    background-color: #d1d5db !important;
+}
+
+/* --- Quota Exceeded Modal --- */
+[data-importify-theme="light"] #quota-exceeded-modal .modal-content {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
+}
+[data-importify-theme="light"] #quota-exceeded-modal .modal-header {
+    border-bottom: 1px solid #d1d5db !important;
+}
+[data-importify-theme="light"] #quota-exceeded-modal .modal-body p {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #quota-exceeded-modal .modal-footer {
+    background-color: #f5f5f7 !important;
+    border-top: 1px solid #d1d5db !important;
+}
+
+/* --- Missing Product Info Modal --- */
+[data-importify-theme="light"] #missing-product-info-modal .modal-content {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    color: #1f2937 !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15) !important;
+}
+[data-importify-theme="light"] #missing-product-info-modal .modal-header {
+    border-bottom: 1px solid #d1d5db !important;
+}
+[data-importify-theme="light"] #missing-product-info-modal .modal-body p {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #missing-product-info-modal .modal-footer {
+    background-color: #f5f5f7 !important;
+    border-top: 1px solid #d1d5db !important;
+}
+
+/* --- Price Edit Modal (inline styled in HTML) --- */
+[data-importify-theme="light"] #price_edit_modal .modal-body p[style*="color: #e0e0e0"] {
+    color: #1f2937 !important;
+}
+[data-importify-theme="light"] #price_edit_modal .modal-body p[style*="color: #9ca3af"] {
+    color: #6b7280 !important;
+}
+[data-importify-theme="light"] #price_edit_modal .price_edit_close_button {
+    color: #6b7280 !important;
+    border-color: #d1d5db !important;
+}
+
+/* ===== END LIGHT THEME OVERRIDES FOR INLINE MODALS ===== */
+</style>
+
+<!-- API Key Modal positioned at document root level -->
+<div id="api-key-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🔐 Enter Your OpenAI API Key</h3>
+            <span class="close" id="api-key-modal-close" style="position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 20px;">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="modal-section">
+                <p class="modal-description">Enter your OpenAI API key to use the Importify AI features.</p>
+                <div class="input-group" style="display: flex; margin: 20px 0;">
+                    <input type="password" id="apiKeyInput" placeholder="sk-..." class="api-key-input" style="flex: 1; padding: 10px; border: 1px solid #3a3a52; border-radius: 4px 0 0 4px; background-color: #242442; color: #e0e0e0;">
+                    <button id="save-api-key" class="save-button" style="padding: 10px 15px; background: linear-gradient(135deg, #FF8C42, #F44336); color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">Save</button>
+                </div>
+            </div>
+            
+            <div class="modal-section instructions-section">
+                <h4>📝 How to Get Your API Key — Step by Step</h4>
+                <ol class="setup-steps" style="padding-left: 20px;">
+                    <li>🔗 Go to the <a href="https://platform.openai.com/account/api-keys" target="_blank" class="external-link">OpenAI API Keys page</a></li>
+                    <li>🔐 Sign in to your OpenAI account
+                        <ul class="sub-steps" style="padding-left: 20px;">
+                            <li>– Don't have one? <a href="https://platform.openai.com/signup" target="_blank" class="external-link">Create a free account here</a></li>
+                        </ul>
+                    </li>
+                    <li>💳 Add a payment method to activate billing here: <a href="https://platform.openai.com/account/billing" target="_blank" class="external-link">OpenAI Billing Settings</a>
+                        <ul class="sub-steps" style="padding-left: 20px;">
+                            <li>– API keys won't work without billing enabled.</li>
+                        </ul>
+                    </li>
+                    <li>➕ Click the <strong>"Create new secret key"</strong> button</li>
+                    <li>✏️ Give your key a name, like: <strong>`Importify Improver`</strong></li>
+                    <li>📋 Copy the generated key — it will look like this: <strong>`sk-...`</strong></li>
+                    <li>📥 Paste the key in the field above</li>
+                    <li>💾 Click <strong>Save</strong></li>
+                </ol>
+                <div class="api-note" style="background: #1e1e36; padding: 10px; margin-top: 20px; border-left: 4px solid #ffcc00; border-radius: 6px;">
+                    <strong>⚠️ Note:</strong>
+                    <ul style="padding-left: 20px;">
+                        <li>We support all OpenAI models, including the latest GPT series.</li>
+                        <li>The default model saved is gpt-5.2 — you can change it from the Settings tab.</li>
+                        <li>Keep your API key private — don't share it with others.</li>
+                        <li>Using OpenAI API is not included in your Importify plan. You'll be billed separately by OpenAI based on usage.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quota Exceeded Modal -->
+<div id="quota-exceeded-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>⚠️ OpenAI API Quota Exceeded</h3>
+            <span class="close" id="quota-exceeded-modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p><strong>Your OpenAI account has hit its usage limit, or you forgot to set up your <a href="https://platform.openai.com/account/billing" target="_blank" style="color: #dc2626; text-decoration: underline;">billing payment</a>.</strong></p>
+            <p>Please click the button below for easy steps to fix this and keep using AI features smoothly.</p>
+        </div>
+        <div class="modal-footer">
+            <a href="https://help.importify.com/article/588/why-am-i-getting-the-you-exceeded-your-current-quota-error-when-using-importify-ai-features" target="_blank" class="help-button">Learn How to Fix It</a>
+        </div>
+    </div>
+</div>
+
+<!-- Missing Product Information Modal -->
+<div id="missing-product-info-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>⚠️ Missing Product Information</h3>
+            <span class="close" id="missing-product-info-modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>We couldn't retrieve the product title or description. This may happen if the info isn't publicly available. Please try logging in to the marketplace and retry.</p>
+        </div>
+        <div class="modal-footer">
+            <a href="https://help.importify.com/article/589/why-am-i-seeing-missing-product-title-or-description-when-importing" target="_blank" class="help-button">Learn How to Fix It</a>
+        </div>
+    </div>
+</div>
+
+<!-- Script tags below are redundant as they are loaded via manifest.json content_scripts -->
+<!-- Toolbar logic is in libs/js/variant-toolbar.js loaded via manifest.json -->
+
+</body>
+</html>

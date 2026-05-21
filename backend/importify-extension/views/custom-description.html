@@ -1,0 +1,57 @@
+<script id="importify-custom-description-template" type="text/x-handlebars-template">
+
+</script>
+
+<script id="importify-custom-description-titles" type="text/x-handlebars-template">
+    <select class="form-control" id="importify-custom-description">
+        {{#each titles}}
+        <option value="{{id}}">{{title}}</option>
+        {{/each}}
+    </select>
+</script>
+<script id="importify-custom-description-titles" type="text/x-handlebars-template">
+    <select class="form-control" id="importify-custom-description">
+        {{#each titles}}
+        <option value="{{id}}">{{title}}</option>
+        {{/each}}
+    </select>
+</script>
+<script id="importify-products-template" type="text/x-handlebars-template">
+
+    <form  id="importify-products-search-form">
+        <div class="input-group" style="max-width: 350px; margin-bottom: 10px; display: flex">
+            <input id="importify-products-search" style="height: 35px" type="text" placeholder="Search" class="form-control">
+            <span class="input-group-addon" style="padding: 0">
+                <input type="submit"  value="Search" style="margin-bottom: 3px;" class="btn btn-info" id="product-search" >
+        </span>
+        </div>
+    </form>
+    <button id="shopify-products-pagination" style="display: none" class="hidden" page-count ="{{nextPage}}"></button>
+    {{#if importify_last_item_id}}
+    <input type="hidden" id="importify_last_item_id" value="{{importify_last_item_id}}">
+    {{/if}}
+    <table id="products-table" class="color-bordered-table info-bordered-table ">
+        <thead>
+        <th></th>
+        <th>Select a product you would like to overwrite</th>
+        </thead>
+        <tbody>
+        {{#each products}}
+        <tr>
+            <td><input  name="productId" type="radio" value="{{id}}"></td>
+
+            {{#if store_platform}}
+                <td><a href="{{handle}}" class="link" target="_blank">{{title}}</a></td>
+            {{else if store_platform_woo}}
+                <td><a href="{{permalink}}" class="link" target="_blank">{{name}}</a></td>
+            {{else}}
+                <td><a href="https://{{../userStoreName}}/products/{{handle}}" class="link" target="_blank">{{title}}</a></td>
+            {{/if}}
+            
+        </tr>
+        {{/each}}
+        </tbody>
+    </table>
+    <div id="new-editor-shopify-products" style="display: none"></div>
+
+</script>
