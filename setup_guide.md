@@ -4,9 +4,13 @@ Follow these steps to set up the Alibaba to Shopify automation bot on your new P
 
 ---
 
-## Phase 1: Install Node.js & Copy Code
+## Phase 1: Install Node.js, Git, & Clone Code
 1. **Install Node.js:** Download and install [Node.js (LTS Version)](https://nodejs.org/) on your new PC.
-2. **Copy the Project Folder:** Copy the entire **`Auto Importify`** folder to your new PC.
+2. **Install Git:** Download and install [Git](https://git-scm.com/) on your new PC.
+3. **Clone the Repository:** Open a terminal on your new PC, navigate to the folder where you want your project, and run:
+   ```bash
+   git clone <YOUR_GITHUB_REPOSITORY_URL>
+   ```
 
 ---
 
